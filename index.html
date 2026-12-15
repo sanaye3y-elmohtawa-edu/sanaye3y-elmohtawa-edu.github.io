@@ -44,6 +44,9 @@
       .case-name[dir="auto"], .cm-name[dir="auto"] { text-align: start; letter-spacing: 0 !important; }
       /* modal ink: readable dark text on the cream panel */
       .cm-panel .cm-thesis { color: #4a423b !important; }
+      /* glyphs were being painted with a near-white text-fill; force them to follow their colour */
+      .cm-panel .b-set, .cm-panel .b-key, .cm-panel .case-meta, .cm-panel .case-prose p, .cm-panel .case-prose li, .cm-panel .cm-thesis { -webkit-text-fill-color: currentColor !important; }
+
       .cm-panel .case-prose { color: #241f1b !important; }
 
     </style>
