@@ -21,6 +21,7 @@
   + 'html.rbi-on section.name-page{display:none!important}'
   + 'html.rbi-on .hero-wrap{margin-top:calc(-1 * var(--rbi-pull,0px))}'
   + 'html.rbi-meas .hero-sticky{position:static!important}'
+  + 'html.rbi-on .hero-wrap .open-photo{opacity:1!important;transform:none!important;transition:none!important}'
   + 'html.rbi-rm section.name-page{min-height:0!important;padding:10px 6vw 0!important}'
   + 'html.rbi-rm section.name-page .open-lockup,html.rbi-rm section.name-page .open-titles{display:none!important}'
   + '@media(max-width:700px){#rbIntro .rbi-photo{--rpz:190px}}'
