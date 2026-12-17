@@ -3,7 +3,6 @@
   var PHRASES = [
     ["why it should be said", "hl"],
     ["Why should people care?", "hl"],
-    ["Content That Connects and Converts", "hl"],
     ["educational personal brands", "hl"],
     ["programs", "hl"],
     ["how people make decisions", "hlb"],
@@ -12,7 +11,9 @@
     ["teacher personal brands", "hlb"]
   ];
   var SKIP = {SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,OPTION:1,MARK:1,STRONG:1};
-  var expected = -1, timer = null, busy = false;
+  var timer = null, busy = false, runs = 0;
+
+  function count() { return document.querySelectorAll("mark.hl,strong.hlb").length; }
 
   function wrap(phrase, kind) {
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -38,31 +39,30 @@
     });
   }
 
-  function applyAll() {
-    PHRASES.forEach(function (p) { wrap(p[0], p[1]); });
-  }
-
   function run() {
-    if (busy) return;
+    if (busy || runs > 60) return;
+    runs++;
     busy = true;
-    try { applyAll(); } finally { busy = false; }
-    if (expected < 0) expected = document.querySelectorAll("mark.hl,strong.hlb").length;
+    var before = count();
+    try { PHRASES.forEach(function (p) { wrap(p[0], p[1]); }); } finally { busy = false; }
+    if (count() > before) schedule();
   }
 
   function schedule() {
     if (busy) return;
     clearTimeout(timer);
-    timer = setTimeout(run, 260);
+    timer = setTimeout(run, 280);
   }
 
   function start() {
     run();
     if (!("MutationObserver" in window)) return;
-    new MutationObserver(function () {
-      if (expected > 0 && document.querySelectorAll("mark.hl,strong.hlb").length < expected) schedule();
-    }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(function () { if (!busy) schedule(); })
+      .observe(document.body, { childList: true, subtree: true });
+    setTimeout(run, 1500);
+    setTimeout(run, 4000);
   }
 
-  if (document.readyState === "complete") setTimeout(start, 500);
-  else window.addEventListener("load", function () { setTimeout(start, 500); });
+  if (document.readyState === "complete") setTimeout(start, 400);
+  else window.addEventListener("load", function () { setTimeout(start, 400); });
 })();
