@@ -12,11 +12,15 @@
   + '#rbIntro .rbi-below{display:flex;flex-direction:column;align-items:center;gap:4px;transition:opacity .2s linear}'
   + '#rbIntro .rbi-name{margin:0;font-size:clamp(11px,1.2vw,13px);letter-spacing:.28em;text-transform:uppercase;color:rgba(20,17,15,.62)}'
   + '#rbIntro .rbi-roles{margin:0;font-size:clamp(11px,1.15vw,13.5px);letter-spacing:.14em;text-transform:uppercase;color:rgba(20,17,15,.62)}'
+  + '#rbIntro .rbi-market{margin:6px 0 0;font-size:clamp(11.5px,1.05vw,14px);letter-spacing:.06em;color:rgba(20,17,15,.55)}'
   + '#rbIntro .rbi-photo{position:fixed;left:0;top:0;width:var(--rpz,240px);height:var(--rpz,240px);border-radius:50%;object-fit:cover;object-position:50% 35%;transform-origin:0 0;transform:translate3d(-999px,-999px,0);opacity:0;z-index:41;pointer-events:none;box-shadow:0 18px 50px rgba(20,17,15,.22);will-change:transform,opacity}'
   + 'html.rbi-on .topbar{position:fixed!important;top:0;left:0!important;right:0!important;width:auto!important;box-sizing:border-box!important;margin:0!important;transform:none!important}'
   + 'html.rbi-on .topbar .brand{margin-left:auto!important}'
   + 'html.rbi-docked .topbar .brand{opacity:1}'
   + 'html.rbi-on .rbi-brandhide{opacity:0!important}'
+  + 'html.rbi-on section.name-page{display:none!important}'
+  + 'html.rbi-rm section.name-page{min-height:0!important;padding:10px 6vw 0!important}'
+  + 'html.rbi-rm section.name-page .open-lockup,html.rbi-rm section.name-page .open-titles{display:none!important}'
   + '@media(max-width:700px){#rbIntro .rbi-photo{--rpz:190px}}'
   + 'html.rbi-rm .topbar .brand{margin-left:auto!important;opacity:1!important}'
   + 'html.rbi-rm .topbar{gap:14px}'
@@ -35,7 +39,8 @@
     var below=d.createElement('div'); below.className='rbi-below'; below.id='rbiBelow';
     var n1=d.createElement('p'); n1.className='rbi-name'; n1.textContent='MUSTAFA MAHMOUD';
     var n2=d.createElement('p'); n2.className='rbi-roles'; n2.textContent='Content Strategist · Content Marketer · Content Lead';
-    below.appendChild(n1); below.appendChild(n2);
+    var n3=d.createElement('p'); n3.className='rbi-market'; n3.textContent='5+ years across the Egyptian, Gulf and global markets';
+    below.appendChild(n1); below.appendChild(n2); below.appendChild(n3);
     stage.appendChild(w); stage.appendChild(below); zone.appendChild(stage); sec.appendChild(zone);
     var img=d.createElement('img'); img.className='rbi-photo'; img.id='rbiPhoto'; img.src=PHOTO; img.alt=''; img.loading='eager';
     sec.appendChild(img);
