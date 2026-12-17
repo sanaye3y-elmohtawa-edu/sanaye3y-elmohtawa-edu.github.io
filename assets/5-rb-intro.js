@@ -13,7 +13,7 @@
   + '#rbIntro .rbi-name{margin:0;font-size:clamp(11px,1.2vw,13px);letter-spacing:.28em;text-transform:uppercase;color:rgba(20,17,15,.62)}'
   + '#rbIntro .rbi-roles{margin:0;font-size:clamp(11px,1.15vw,13.5px);letter-spacing:.14em;text-transform:uppercase;color:rgba(20,17,15,.62)}'
   + '#rbIntro .rbi-photo{position:fixed;left:0;top:0;width:var(--rpz,240px);height:var(--rpz,240px);border-radius:50%;object-fit:cover;object-position:50% 35%;transform-origin:0 0;transform:translate3d(-999px,-999px,0);opacity:0;z-index:41;pointer-events:none;box-shadow:0 18px 50px rgba(20,17,15,.22);will-change:transform,opacity}'
-  + 'html.rbi-on .topbar{position:fixed!important;top:0;left:0;right:0;width:100%}'
+  + 'html.rbi-on .topbar{position:fixed!important;top:0;left:0!important;right:0!important;width:auto!important;box-sizing:border-box!important;margin:0!important;transform:none!important}'
   + 'html.rbi-on .topbar .brand{margin-left:auto!important}'
   + 'html.rbi-docked .topbar .brand{opacity:1}'
   + 'html.rbi-on .rbi-brandhide{opacity:0!important}'
