@@ -195,10 +195,16 @@
   function apply() { injectCss(); injectFont(); photo(); marks(); measureBand(); }
 
   /* ---- scroll hand-off: one linear move per card, no oscillation ---- */
-  var raf = 0, tops = null, capsTop = 0;
+  var raf = 0, tops = null, capsTop = 0, pinHs = [], pinTops = [];
   function measureTops() {
     tops = [].map.call(document.querySelectorAll('#work .case'), function (c) {
       return c.getBoundingClientRect().top + window.pageYOffset;
+    });
+    pinHs = [].map.call(document.querySelectorAll('#work .case .case-pin'), function (p) {
+      return p.offsetHeight;
+    });
+    pinTops = [].map.call(document.querySelectorAll('#work .case .case-pin'), function (p) {
+      return parseFloat(getComputedStyle(p).top) || 76;
     });
     var caps = document.querySelector('#caps');
     capsTop = caps ? caps.getBoundingClientRect().top + window.pageYOffset : 0;
@@ -225,7 +231,10 @@
       if (!nextTop) continue;
       var c = (sy + vh - nextTop) / vh;
       c = Math.max(0, Math.min(1, c));
-      pins[i].style.transform = 'scale(' + (1 - 0.05 * c).toFixed(4) + ')';
+      /* hold the card at its sticky line while the next card climbs over it */
+      var ph = pinHs[i] || 0, pt = pinTops[i] || 76;
+      var hold = Math.max(0, Math.min(ph, sy + ph + pt - nextTop));
+      pins[i].style.transform = 'translate3d(0,' + hold.toFixed(1) + 'px,0) scale(' + (1 - 0.05 * c).toFixed(4) + ')';
       pins[i].style.opacity = (1 - 0.42 * c).toFixed(3);
     }
   }
