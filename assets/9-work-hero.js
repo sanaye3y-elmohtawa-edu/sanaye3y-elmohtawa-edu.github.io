@@ -188,12 +188,14 @@
   function tick() {
     raf = 0;
     var intro = document.querySelector('#work .work-intro');
-    if (!intro) return;
+    var work = document.querySelector('#work');
+    if (!intro || !work) return;
     var vh = window.innerHeight || 800;
-    var top = intro.getBoundingClientRect().top;      /* 0 while pinned */
-    var p = (-top) / (vh * 0.85);
+    var base = work.getBoundingClientRect().top + window.pageYOffset;   /* where the section pins */
+    var p = (window.pageYOffset - base) / vh;                           /* 0 pinned .. 1 covered */
     p = Math.max(0, Math.min(1, p));
     intro.style.setProperty('--p', p.toFixed(3));
+    intro.style.visibility = p > 0.995 ? 'hidden' : 'visible';
     window.__workP = p;
   }
   function kick() { if (!raf) raf = requestAnimationFrame(tick); }
