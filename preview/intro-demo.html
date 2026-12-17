@@ -24,7 +24,7 @@
     overflow-x:hidden;
   }
   .sw{
-    position:fixed;inset-block-start:14px;inset-inline-start:50%;transform:translateX(50%);
+    position:fixed;inset-block-start:16px;inset-inline-end:16px;transform:none;
     z-index:50;display:flex;gap:8px;padding:6px;border-radius:999px;
     background:rgba(255,255,255,.86);border:1px solid rgba(20,17,15,.14);
     backdrop-filter:blur(6px);
@@ -106,6 +106,10 @@
   }
   .d2 .word{will-change:transform;transform-origin:center top}
   .d2 .below{transition:opacity .2s linear}
+  .dock-copy{position:absolute;inset-inline:0;bottom:12%;max-width:56ch;margin:0 auto;padding:0 24px;
+    text-align:center;opacity:0;transition:opacity .25s linear;pointer-events:none}
+  .dock-copy h2{font-family:"Aref Ruqaa",Georgia,serif;font-size:clamp(1.1rem,2.4vw,1.6rem);margin:0 0 10px}
+  .dock-copy p{margin:0 0 6px;font-size:clamp(12px,1.2vw,14px);line-height:1.6;color:rgba(20,17,15,.66)}
 
   /* ---------- idea 3 ---------- */
   .d3{height:200vh}
@@ -178,6 +182,11 @@
         <p class="name">MUSTAFA MAHMOUD</p>
         <p class="roles">Content Strategist · Content Marketer · Content Lead</p>
       </div>
+      <div class="dock-copy" id="dockCopy">
+        <h2>Demo content after the word docks</h2>
+        <p>This block fades in as the word lands in the header, so the end of the pin is not an empty screen.</p>
+        <p>Neutral placeholder text, used only to judge the transition.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -194,8 +203,8 @@
         </div>
       </div>
       <div class="after">
-        <h2>محتوى تجريبي بعد أول سكرول</h2>
-        <p>الشاشة الافتتاحية اترفعت لفوق مرة واحدة، وده المحتوى اللي تحتها. مفيش سكرول مقفول ومفيش حركة لانهائية.</p>
+        <h2>Demo content below the cover</h2>
+        <p>The opening screen lifted once and this is what sits under it. Neutral placeholder text, used only to judge the transition.</p>
       </div>
     </div>
   </div>
@@ -285,6 +294,8 @@
       var s = 1 + (geo.sx - 1) * e;
       word2.style.transform = "translate3d(" + (geo.dx * e).toFixed(2) + "px," + (geo.dy * e).toFixed(2) + "px,0) scale(" + s.toFixed(4) + ")";
       if (slot) slot.style.opacity = p > .82 ? "1" : "0";
+      var dc = document.getElementById("dockCopy");
+      if (dc) dc.style.opacity = e > .55 ? "1" : "0";
       if (below2) below2.style.opacity = String(1 - clamp(e * 1.6, 0, 1));
     }
 
