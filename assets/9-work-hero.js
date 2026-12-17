@@ -46,7 +46,7 @@
     '  font-family:"Fraunces",Georgia,"Times New Roman",serif!important;',
     '  font-size:clamp(2.1rem,3.55vw,4rem)!important;',
     '  line-height:1.12!important;',
-    '  letter-spacing:-.018em!important;',
+    '  letter-spacing:-.022em!important;',
     '  font-weight:400!important;',
     '  font-optical-sizing:auto;',
     '  font-variation-settings:"SOFT" 0,"WONK" 0;',
@@ -54,7 +54,7 @@
     '  text-align:left!important;',
     '  max-width:none!important;',
     '  margin:0!important;',
-    '  text-wrap:balance;',
+    '  text-wrap:pretty;',
     '  opacity:1!important;transform:none!important;transition:none!important;',
     '}',
     /* no drift, no flicker: words stay put */
