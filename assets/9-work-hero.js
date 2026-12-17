@@ -233,7 +233,8 @@
       c = Math.max(0, Math.min(1, c));
       /* hold the card at its sticky line while the next card climbs over it */
       var ph = pinHs[i] || 0, pt = pinTops[i] || 76;
-      var hold = Math.max(0, Math.min(ph, sy + ph + pt - nextTop));
+      var isLast = (i === pins.length - 1);
+      var hold = isLast ? 0 : Math.max(0, Math.min(ph, sy + ph + pt - nextTop));
       pins[i].style.transform = 'translate3d(0,' + hold.toFixed(1) + 'px,0) scale(' + (1 - 0.05 * c).toFixed(4) + ')';
       pins[i].style.opacity = (1 - 0.42 * c).toFixed(3);
     }
