@@ -67,6 +67,9 @@
     '  border-radius:clamp(16px,2.2vw,30px)!important;',
     '  box-shadow:0 24px 60px rgba(20,17,15,.15),0 -1px 0 rgba(20,17,15,.04)!important;',
     '  overflow:hidden!important;',
+    '  min-height:calc(100svh - 176px)!important;',
+    '  align-items:flex-start!important;',
+    '  transform-origin:50% 0!important;',
     '  will-change:transform,opacity;',
     '}',
     '#work .case:not(:has(.case-samples)){height:auto!important;min-height:calc(100svh + 320px)!important}',
@@ -95,7 +98,7 @@
     '    border-radius:18px!important;',
     '  }',
     '  #work .work-intro .intro-photo img{object-position:50% 32%!important}',
-    '  #work .case-pin{border-radius:14px!important}',
+    '  #work .case-pin{border-radius:14px!important;min-height:calc(100svh - 116px)!important}',
     '  #work .case:not(:has(.case-samples)){min-height:calc(100svh + 220px)!important}',
     '  #work .case:not(:has(.case-samples)) .case-pin{top:48px!important}',
     '  #work .work-intro .work-lede.wl6{',
@@ -222,8 +225,8 @@
       if (!nextTop) continue;
       var c = (sy + vh - nextTop) / vh;
       c = Math.max(0, Math.min(1, c));
-      pins[i].style.transform = 'translate3d(0,' + (-0.07 * vh * c).toFixed(1) + 'px,0)';
-      pins[i].style.opacity = (1 - 0.6 * c).toFixed(3);
+      pins[i].style.transform = 'scale(' + (1 - 0.05 * c).toFixed(4) + ')';
+      pins[i].style.opacity = (1 - 0.42 * c).toFixed(3);
     }
   }
   function kick() { if (!raf) raf = requestAnimationFrame(tick); }
