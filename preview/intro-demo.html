@@ -68,10 +68,10 @@
 
   /* ---------- idea 1 ---------- */
   .d1 .word .mask{clip-path:inset(0 0 0 100%)}
-  .d1 .below,.d1 .name,.d1 .roles,.d1 .sub{opacity:0;transform:translateY(10px)}
+  .d1 .name,.d1 .roles,.d1 .sub{opacity:0;transform:translateY(10px)}
   @media (prefers-reduced-motion: no-preference){
-    html.play .d1 .w1 .mask{animation:reveal .82s cubic-bezier(.22,1,.36,1) 0ms forwards}
-    html.play .d1 .w2 .mask{animation:reveal .82s cubic-bezier(.22,1,.36,1) 150ms forwards}
+    html.play .d1 .w1.mask{animation:reveal .82s cubic-bezier(.22,1,.36,1) 0ms forwards}
+    html.play .d1 .w2.mask{animation:reveal .82s cubic-bezier(.22,1,.36,1) 150ms forwards}
     html.play .d1 .rule{animation:grow .7s cubic-bezier(.22,1,.36,1) 520ms forwards}
     html.play .d1 .name{animation:up .5s ease-out 700ms forwards}
     html.play .d1 .roles{animation:up .5s ease-out 850ms forwards}
@@ -79,7 +79,7 @@
   }
   @media (prefers-reduced-motion: reduce){
     .d1 .word .mask{clip-path:none}
-    .d1 .below,.d1 .name,.d1 .roles,.d1 .sub{opacity:1;transform:none}
+    .d1 .name,.d1 .roles,.d1 .sub{opacity:1;transform:none}
     .d1 .rule{transform:scaleX(1)}
   }
   @keyframes reveal{to{clip-path:inset(0 0 0 0)}}
