@@ -14,7 +14,7 @@
   + '#rbIntro .rbi-roles{margin:0;font-size:clamp(11px,1.15vw,13.5px);letter-spacing:.14em;text-transform:uppercase;color:rgba(20,17,15,.62)}'
   + '#rbIntro .rbi-photo{position:fixed;left:0;top:0;width:var(--rpz,240px);height:var(--rpz,240px);border-radius:50%;object-fit:cover;object-position:50% 35%;transform-origin:0 0;transform:translate3d(-999px,-999px,0);opacity:0;z-index:41;pointer-events:none;box-shadow:0 18px 50px rgba(20,17,15,.22);will-change:transform,opacity}'
   + 'html.rbi-on .topbar{position:fixed!important;top:0;left:0;right:0;width:100%}'
-  + 'html.rbi-on .topbar .brand{margin-left:auto!important;opacity:0;transition:opacity .3s linear}'
+  + 'html.rbi-on .topbar .brand{margin-left:auto!important}'
   + 'html.rbi-docked .topbar .brand{opacity:1}'
   + 'html.rbi-on .rbi-brandhide{opacity:0!important}'
   + '@media(max-width:700px){#rbIntro .rbi-photo{--rpz:190px}}'
@@ -38,10 +38,11 @@
     d.body.insertBefore(sec, d.body.firstChild);
   }
 
-  var stage,word,below,photo,pslot,geo=null;
+  var stage,word,below,photo,pslot,brandEl=null,geo=null;
   function measure(){
     var brand=d.querySelector('.topbar .brand-ar')||d.querySelector('.topbar .brand');
     if(!stage||!word||!brand) return;
+    brandEl=d.querySelector('.topbar .brand')||brand;
     var pw=word.style.transform; word.style.transform='none';
     var wr=word.getBoundingClientRect(); var br=brand.getBoundingClientRect();
     var st=stage.getBoundingClientRect();
@@ -50,8 +51,11 @@
     var padL=tb?parseFloat(getComputedStyle(tb).paddingLeft)||86:86;
     geo={
       wsx: (function(){var bf=parseFloat(getComputedStyle(brand).fontSize)||18;var wf=parseFloat(getComputedStyle(word).fontSize)||100;return bf/wf;})(),
-      wdx:(br.left+br.width/2)-(wr.left+wr.width/2),
-      wdy:(br.top+br.height/2)-(wr.top+wr.height/2),
+      wcx:wr.left+wr.width/2,
+      wtop:wr.top,
+      wh:wr.height,
+      brcx:br.left+br.width/2,
+      brcy:br.top+br.height/2,
       pz:pz,
       startX:st.left+st.width/2-pz/2,
       startY:st.top+st.height*0.44-pz/2,
@@ -67,10 +71,14 @@
     if(!geo||!word) return;
     var eA=clamp(p/.45,0,1); eA=eA*eA*(3-2*eA);
     var sA=1+(geo.wsx-1)*eA;
-    word.style.transform='translate3d('+(geo.wdx*eA).toFixed(2)+'px,'+(geo.wdy*eA).toFixed(2)+'px,0) scale('+sA.toFixed(4)+')';
+    var tx=(geo.brcx-geo.wcx)*eA;
+    var ty=eA*((geo.brcy-geo.wtop)-geo.wh*sA/2);
+    word.style.transform='translate3d('+tx.toFixed(2)+'px,'+ty.toFixed(2)+'px,0) scale('+sA.toFixed(4)+')';
     if(below) below.style.opacity=String(1-clamp(eA*1.7,0,1));
-    var docked = eA>.96;
-    word.style.opacity = docked?'0':'1';
+    var xf=clamp((eA-0.82)/0.18,0,1); xf=xf*xf*(3-2*xf);
+    var docked = eA>.995;
+    word.style.opacity=String(1-xf);
+    if(brandEl) brandEl.style.opacity=String(xf);
     d.documentElement.classList.toggle('rbi-docked', docked);
     var f=clamp((p-.42)/.12,0,1);
     var eB=clamp((p-.54)/.42,0,1); eB=eB*eB*(3-2*eB);
