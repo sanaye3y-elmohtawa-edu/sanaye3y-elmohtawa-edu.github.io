@@ -39,6 +39,22 @@
   }
   .s1 .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
 
+  /* marker highlight: warm, soft-edged, slightly tilted — text stays black */
+  .hl{
+    color:inherit;
+    background-color:transparent;
+    background-image:linear-gradient(97deg,
+      rgba(205,131,71,0) .4%,
+      rgba(205,131,71,.34) 1.9%,
+      rgba(205,131,71,.34) 98.1%,
+      rgba(205,131,71,0) 99.6%);
+    padding:.04em .14em .1em;
+    margin:0 -.14em;
+    border-radius:2px;
+    -webkit-box-decoration-break:clone;
+    box-decoration-break:clone;
+  }
+
   /* one quiet entrance, once */
   .s1 .sentence,.s1 .ph{opacity:0;transform:translateY(14px);
     transition:opacity .5s ease-out,transform .5s ease-out}
@@ -76,7 +92,7 @@
 
 <section class="s1" id="s1">
   <div class="txt">
-    <p class="sentence">Here is a selection of my work across educational personal brands, learning platforms, academies, and programs.</p>
+    <p class="sentence">Here is a selection of my work across <mark class="hl">educational personal brands</mark>, <mark class="hl">learning platforms</mark>, <mark class="hl">academies</mark>, and <mark class="hl">programs</mark>.</p>
   </div>
   <figure class="ph">
     <img src="../assets/mustafa-coffee-teal.jpg" alt="Mustafa Mahmoud">
