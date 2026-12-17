@@ -5,13 +5,14 @@
   var WORD='صنايعي المحتوى';
 
   var css = ''
-  + '#rbIntro{position:relative;height:260vh;background:#f4efec}'
+  + '#rbIntro{position:relative;height:220vh;background:#f4efec}'
   + '#rbIntro .rbi-stage{position:sticky;top:0;height:100svh;height:100dvh;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 22px;text-align:center;background:#f4efec;overflow:hidden}'
   + '#rbIntro .rbi-word{font-family:ArefRuqaaSite,"Aref Ruqaa",Georgia,serif;font-weight:700;font-size:clamp(2.6rem,11.5vw,8.4rem);line-height:1.3;margin:0;color:#14110f;white-space:nowrap;will-change:transform;transform-origin:center top}'
   + '#rbIntro .rbi-below{display:flex;flex-direction:column;align-items:center;gap:4px;transition:opacity .2s linear}'
   + '#rbIntro .rbi-name{margin:0;font-size:clamp(11px,1.2vw,13px);letter-spacing:.28em;text-transform:uppercase;color:rgba(20,17,15,.62)}'
   + '#rbIntro .rbi-roles{margin:0;font-size:clamp(11px,1.15vw,13.5px);letter-spacing:.14em;text-transform:uppercase;color:rgba(20,17,15,.62)}'
   + '#rbIntro .rbi-photo{position:fixed;left:0;top:0;width:var(--rpz,240px);height:var(--rpz,240px);border-radius:50%;object-fit:cover;object-position:50% 35%;transform-origin:0 0;transform:translate3d(-999px,-999px,0);opacity:0;z-index:41;pointer-events:none;box-shadow:0 18px 50px rgba(20,17,15,.22);will-change:transform,opacity}'
+  + 'html.rbi-on .topbar{position:fixed!important;top:0;left:0;right:0;width:100%}'
   + 'html.rbi-on .topbar .brand{margin-left:auto!important;opacity:0;transition:opacity .3s linear}'
   + 'html.rbi-docked .topbar .brand{opacity:1}'
   + 'html.rbi-on .rbi-brandhide{opacity:0!important}'
