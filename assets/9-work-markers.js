@@ -29,4 +29,13 @@
   document.addEventListener('DOMContentLoaded',apply);
   window.addEventListener('load',apply);
   [400,900,1600,2600,4000,6000].forEach(function(t){ setTimeout(apply,t); });
+  // the site splits the line into word spans only when the section scrolls into view
+  var p0=document.querySelector('.work-lede.wl6');
+  if(p0 && window.MutationObserver){
+    var mo=new MutationObserver(function(){ apply(); });
+    mo.observe(p0,{childList:true,subtree:true});
+  }
+  var t=null;
+  window.addEventListener('scroll',function(){ if(t) return; t=setTimeout(function(){ t=null; apply(); },250); },{passive:true});
+  window.addEventListener('resize',function(){ setTimeout(apply,300); });
 })();
