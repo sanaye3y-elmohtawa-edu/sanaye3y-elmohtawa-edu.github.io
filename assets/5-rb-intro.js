@@ -22,6 +22,7 @@
   + 'html.rbi-on .hero-wrap{margin-top:calc(-1 * var(--rbi-pull,0px))}'
   + 'html.rbi-meas .hero-sticky{position:static!important}'
   + 'html.rbi-on .hero-wrap .open-photo{opacity:1!important;transform:none!important;transition:none!important}'
+  + '@media(max-width:700px){html.rbi-rm section.name-page{padding-top:74px!important}}'
   + 'html.rbi-rm section.name-page{min-height:0!important;padding:10px 6vw 0!important}'
   + 'html.rbi-rm section.name-page .open-lockup,html.rbi-rm section.name-page .open-titles{display:none!important}'
   + '@media(max-width:700px){#rbIntro .rbi-photo{--rpz:190px}}'
@@ -73,7 +74,7 @@
     }
     d.documentElement.classList.remove('rbi-meas');
     if(best===null||best<0) return;
-    var exK=Math.round(window.innerHeight*0.5);
+    var exK=Math.round(window.innerHeight*0.85);
     d.documentElement.style.setProperty('--rbi-pull',(Math.round(best)+exK)+'px');
   }
 
@@ -109,7 +110,7 @@
   function paint(p){
     if(!geo||!word) return;
     var exit=clamp((p-0.70)/0.30,0,1); exit=exit*exit*(3-2*exit);
-    var exK=Math.round(window.innerHeight*0.5);
+    var exK=Math.round(window.innerHeight*0.85);
     if(stage) stage.style.transform=exit>0.001?('translate3d(0,'+(-exit*exK).toFixed(1)+'px,0)'):'none';
     var eA=clamp(p/.40,0,1); eA=eA*eA*(3-2*eA);
     var sA=1+(geo.wsx-1)*eA;
