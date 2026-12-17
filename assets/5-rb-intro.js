@@ -6,6 +6,7 @@
 
   var css = ''
   + '#rbIntro{position:relative;height:220vh;background:#f4efec}'
+  + '#rbIntro .rbi-zone{height:100%}'
   + '#rbIntro .rbi-stage{position:sticky;top:0;height:100svh;height:100dvh;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 22px;text-align:center;background:#f4efec;overflow:hidden}'
   + '#rbIntro .rbi-word{font-family:ArefRuqaaSite,"Aref Ruqaa",Georgia,serif;font-weight:700;font-size:clamp(2.6rem,11.5vw,8.4rem);line-height:1.3;margin:0;color:#14110f;white-space:nowrap;will-change:transform;transform-origin:center top}'
   + '#rbIntro .rbi-below{display:flex;flex-direction:column;align-items:center;gap:4px;transition:opacity .2s linear}'
