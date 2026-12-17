@@ -73,7 +73,8 @@
     }
     d.documentElement.classList.remove('rbi-meas');
     if(best===null||best<0) return;
-    d.documentElement.style.setProperty('--rbi-pull',Math.round(best)+'px');
+    var exK=Math.round(window.innerHeight*0.5);
+    d.documentElement.style.setProperty('--rbi-pull',(Math.round(best)+exK)+'px');
   }
 
   function measure(){
@@ -107,6 +108,9 @@
   function clamp(v,a,b){return v<a?a:(v>b?b:v);}
   function paint(p){
     if(!geo||!word) return;
+    var exit=clamp((p-0.70)/0.30,0,1); exit=exit*exit*(3-2*exit);
+    var exK=Math.round(window.innerHeight*0.5);
+    if(stage) stage.style.transform=exit>0.001?('translate3d(0,'+(-exit*exK).toFixed(1)+'px,0)'):'none';
     var eA=clamp(p/.40,0,1); eA=eA*eA*(3-2*eA);
     var sA=1+(geo.wsx-1)*eA;
     var tx=(geo.brcx-geo.wcx)*eA;
