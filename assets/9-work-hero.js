@@ -60,12 +60,19 @@
     /* no drift, no flicker: words stay put */
     '#work .work-lede .kw,#work .work-lede .kw>*{translate:none!important;transform:none!important;transition:none!important;animation:none!important}',
     '#work .work-lede,#work .work-intro .work-lede{opacity:1!important;transform:none!important;transition:none!important}',
-    /* ---- the hand-off into the cases ---- */
-    '#work .case{position:relative!important;z-index:2!important}',
-    '#work .case:first-of-type{',
-    '  border-radius:clamp(16px,2.2vw,32px) clamp(16px,2.2vw,32px) 0 0!important;',
-    '  box-shadow:0 -34px 70px rgba(20,17,15,.22)!important;',
+    /* ---- the cases are stacked cards ---- */
+    '#work .case{position:relative!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}',
+    '#work .case-pin{',
+    '  background:#f7f4ef!important;',
+    '  border-radius:clamp(16px,2.2vw,30px)!important;',
+    '  box-shadow:0 24px 60px rgba(20,17,15,.15),0 -1px 0 rgba(20,17,15,.04)!important;',
+    '  overflow:hidden!important;',
+    '  min-height:calc(100svh - 152px)!important;',
+    '  display:flex!important;flex-direction:column!important;justify-content:center!important;',
+    '  will-change:transform,opacity;',
     '}',
+    '#work .case-flow{height:auto!important;min-height:calc(100svh + 320px)!important}',
+    '#work .case-flow .case-pin{position:sticky!important;top:76px!important}',
     /* markers: geometry comes from measured font metrics at runtime */
     '.kw>.hlw,.kw>.hlw-s{position:relative;display:inline-block;line-height:inherit;isolation:isolate;color:inherit}',
     '.kw>.hlw::before,.kw>.hlw-s::before{',
@@ -90,6 +97,9 @@
     '    border-radius:18px!important;',
     '  }',
     '  #work .work-intro .intro-photo img{object-position:50% 32%!important}',
+    '  #work .case-pin{min-height:calc(100svh - 96px)!important;border-radius:14px!important}',
+    '  #work .case-flow{min-height:calc(100svh + 220px)!important}',
+    '  #work .case-flow .case-pin{top:48px!important}',
     '  #work .work-intro .work-lede.wl6{',
     '    font-size:clamp(1.55rem,7.1vw,2.25rem)!important;',
     '    line-height:1.16!important;text-align:left!important;',
@@ -183,27 +193,47 @@
 
   function apply() { injectCss(); injectFont(); photo(); marks(); measureBand(); }
 
-  /* ---- scroll hand-off: one linear move, no oscillation ---- */
-  var raf = 0;
+  /* ---- scroll hand-off: one linear move per card, no oscillation ---- */
+  var raf = 0, tops = null, capsTop = 0;
+  function measureTops() {
+    tops = [].map.call(document.querySelectorAll('#work .case'), function (c) {
+      return c.getBoundingClientRect().top + window.pageYOffset;
+    });
+    var caps = document.querySelector('#caps');
+    capsTop = caps ? caps.getBoundingClientRect().top + window.pageYOffset : 0;
+    var cs = document.querySelectorAll('#work .case');
+    for (var i = 0; i < cs.length; i++) cs[i].style.zIndex = String(2 + i);
+  }
   function tick() {
     raf = 0;
     var intro = document.querySelector('#work .work-intro');
     var work = document.querySelector('#work');
     if (!intro || !work) return;
     var vh = window.innerHeight || 800;
-    var base = work.getBoundingClientRect().top + window.pageYOffset;   /* where the section pins */
-    var p = (window.pageYOffset - base) / vh;                           /* 0 pinned .. 1 covered */
+    var sy = window.pageYOffset;
+    var base = work.getBoundingClientRect().top + sy;
+    var p = (sy - base) / vh;
     p = Math.max(0, Math.min(1, p));
     intro.style.setProperty('--p', p.toFixed(3));
     intro.style.visibility = p > 0.995 ? 'hidden' : 'visible';
     window.__workP = p;
+    if (!tops || tops.length !== document.querySelectorAll('#work .case').length) measureTops();
+    var pins = document.querySelectorAll('#work .case .case-pin');
+    for (var i = 0; i < pins.length; i++) {
+      var nextTop = (i < tops.length - 1) ? tops[i + 1] : capsTop;
+      if (!nextTop) continue;
+      var c = (sy + vh - nextTop) / vh;
+      c = Math.max(0, Math.min(1, c));
+      pins[i].style.transform = 'translate3d(0,' + (-0.07 * vh * c).toFixed(1) + 'px,0)';
+      pins[i].style.opacity = (1 - 0.6 * c).toFixed(3);
+    }
   }
   function kick() { if (!raf) raf = requestAnimationFrame(tick); }
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
     window.addEventListener('scroll', kick, { passive: true });
-    window.addEventListener('resize', kick);
+    window.addEventListener('resize', function () { measureTops(); kick(); });
   }
 
   apply();
@@ -212,5 +242,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(apply);
   [300, 800, 1500, 2600, 4200, 7000].forEach(function (t) { setTimeout(apply, t); });
   var tries = 0, iv = setInterval(function () { apply(); if (++tries > 24) clearInterval(iv); }, 500);
+  [600, 1600, 3200, 6000].forEach(function (t) { setTimeout(function () { measureTops(); kick(); }, t); });
+  measureTops();
   kick();
 })();
