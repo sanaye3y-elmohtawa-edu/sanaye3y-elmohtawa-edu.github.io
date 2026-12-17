@@ -45,7 +45,7 @@
     if(hit) el.setAttribute('data-hlb','1');
     return hit;
   }
-  var MARKS=[['#top','why it should be said'],['#work','educational personal brands'],['#work','programs']];
+  var MARKS=[['#work','educational personal brands'],['#work','programs']];
   var BOLDS=[['#top','how people make decisions'],['#who','Why should people care?'],['#who','Find the tension.'],['#caps','have a job to do'],['#contact','teacher personal brands']];
   function apply(){
     var st={m:0,b:0};
