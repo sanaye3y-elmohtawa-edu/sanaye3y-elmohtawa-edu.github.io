@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>افتتاحية — ٣ أفكار تجريبية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#f7f4ef;
+    --ink:#14110f;
+    --muted:rgba(20,17,15,.62);
+    --accent:#b23a1e;
+    --sw:64px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .sw{
+    position:fixed;inset-block-start:14px;inset-inline-start:50%;transform:translateX(50%);
+    z-index:50;display:flex;gap:8px;padding:6px;border-radius:999px;
+    background:rgba(255,255,255,.86);border:1px solid rgba(20,17,15,.14);
+    backdrop-filter:blur(6px);
+  }
+  .sw a{
+    display:flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:999px;text-decoration:none;
+    color:var(--ink);font-size:15px;line-height:1;font-weight:600;
+    transition:background .18s ease,color .18s ease;
+  }
+  .sw a:hover{background:rgba(20,17,15,.07)}
+  .sw a.on{background:var(--ink);color:var(--cream)}
+
+  .demo{position:relative}
+  .d1,.d2{min-height:100vh}
+  .stage{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;padding:110px 22px 70px;text-align:center;
+  }
+  .word{
+    font-family:"Aref Ruqaa",Georgia,serif;font-weight:700;
+    font-size:clamp(2.6rem,11.5vw,8.4rem);line-height:1.28;margin:0;
+    direction:rtl;letter-spacing:0;
+  }
+  .mask{display:inline-block;overflow:hidden;padding-bottom:.22em;vertical-align:bottom}
+  .mask > span{display:inline-block}
+  .name{
+    margin:6px 0 0;font-size:clamp(11px,1.2vw,13px);letter-spacing:.28em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .roles{
+    margin:0;font-size:clamp(11px,1.15vw,13.5px);letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .sub{margin:0;font-size:clamp(12px,1.2vw,14px);color:var(--muted)}
+  .rule{
+    width:min(320px,52vw);height:1px;background:var(--accent);
+    transform:scaleX(0);transform-origin:right center;
+  }
+  .below{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+
+  /* ---------- idea 1 ---------- */
+  .d1 .word .mask{clip-path:inset(0 0 0 100%)}
+  .d1 .below,.d1 .name,.d1 .roles,.d1 .sub{opacity:0;transform:translateY(10px)}
+  @media (prefers-reduced-motion: no-preference){
+    html.play .d1 .w1 .mask{animation:reveal .82s cubic-bezier(.22,1,.36,1) 0ms forwards}
+    html.play .d1 .w2 .mask{animation:reveal .82s cubic-bezier(.22,1,.36,1) 150ms forwards}
+    html.play .d1 .rule{animation:grow .7s cubic-bezier(.22,1,.36,1) 520ms forwards}
+    html.play .d1 .name{animation:up .5s ease-out 700ms forwards}
+    html.play .d1 .roles{animation:up .5s ease-out 850ms forwards}
+    html.play .d1 .sub{animation:up .5s ease-out 1000ms forwards}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .d1 .word .mask{clip-path:none}
+    .d1 .below,.d1 .name,.d1 .roles,.d1 .sub{opacity:1;transform:none}
+    .d1 .rule{transform:scaleX(1)}
+  }
+  @keyframes reveal{to{clip-path:inset(0 0 0 0)}}
+  @keyframes grow{to{transform:scaleX(1)}}
+  @keyframes up{to{opacity:1;transform:none}}
+
+  /* ---------- idea 2 ---------- */
+  .pinzone{position:relative;height:220vh}
+  .mini{
+    position:sticky;top:0;z-index:5;height:var(--sw);
+    display:flex;align-items:center;justify-content:flex-start;
+    padding:0 22px;background:rgba(247,244,239,.92);
+    border-bottom:1px solid rgba(20,17,15,.1);
+  }
+  .slot{
+    font-family:"Aref Ruqaa",Georgia,serif;font-weight:700;font-size:19px;line-height:1;
+    opacity:0;transition:opacity .25s linear;white-space:nowrap;
+  }
+  .pin-stage{
+    position:sticky;top:var(--sw);height:calc(100vh - var(--sw));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;padding:20px;text-align:center;overflow:hidden;
+  }
+  .d2 .word{will-change:transform;transform-origin:center top}
+  .d2 .below{transition:opacity .2s linear}
+
+  /* ---------- idea 3 ---------- */
+  .d3{height:200vh}
+  .cover{position:sticky;top:0;height:100vh;overflow:hidden}
+  .cover-in{height:200vh;will-change:transform}
+  .cover-screen{
+    height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:8px;padding:90px 22px 60px;text-align:center;
+  }
+  .d3 .word{transform:scale(1.35);transform-origin:center center}
+  @media (prefers-reduced-motion: no-preference){
+    html.play .d3 .word{transition:transform .95s cubic-bezier(.22,1,.36,1)}
+    html.play .d3.settled .word{transform:scale(1)}
+    html.play .d3 .kashida{transition:width .7s cubic-bezier(.22,1,.36,1) .55s}
+    html.play .d3.settled .kashida{width:min(12vw,86px)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .d3 .word{transform:none}
+    .d3 .kashida{width:min(12vw,86px)}
+  }
+  .kashida{
+    display:inline-block;width:0;height:2px;background:currentColor;
+    vertical-align:middle;margin:0 .16em;opacity:.85;
+  }
+  .after{
+    height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:14px;padding:60px 22px;background:#14110f;color:#f7f4ef;text-align:center;
+  }
+  .after h2{font-family:"Aref Ruqaa",Georgia,serif;font-size:clamp(1.5rem,4vw,2.6rem);margin:0}
+  .after p{margin:0;color:rgba(247,244,239,.72);max-width:52ch;line-height:1.7}
+
+  .errbadge{
+    position:fixed;inset-block-end:12px;inset-inline-end:12px;z-index:60;
+    font-size:11.5px;padding:6px 10px;border-radius:999px;
+    background:rgba(20,17,15,.9);color:#f7f4ef;
+  }
+  .errbadge.bad{background:#b23a1e}
+</style>
+</head>
+<body>
+<nav class="sw" aria-label="اختيار الفكرة">
+  <a href="#d1" data-t="d1">١</a>
+  <a href="#d2" data-t="d2">٢</a>
+  <a href="#d3" data-t="d3">٣</a>
+</nav>
+
+<!-- ============ idea 1 ============ -->
+<section class="demo d1" id="d1">
+  <div class="stage">
+    <h1 class="word">
+      <span class="w1 mask"><span>صنايعي</span></span>
+      <span class="w2 mask"><span>المحتوى</span></span>
+    </h1>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="below">
+      <p class="name">MUSTAFA MAHMOUD</p>
+      <p class="roles">Content Strategist · Content Marketer · Content Lead</p>
+      <p class="sub">5+ years across the Egyptian, Gulf and global markets</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ idea 2 ============ -->
+<section class="demo d2" id="d2">
+  <div class="pinzone">
+    <header class="mini"><span class="slot" id="slot">صنايعي المحتوى</span></header>
+    <div class="pin-stage">
+      <h1 class="word" id="word2">صنايعي المحتوى</h1>
+      <div class="below" id="below2">
+        <p class="name">MUSTAFA MAHMOUD</p>
+        <p class="roles">Content Strategist · Content Marketer · Content Lead</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ idea 3 ============ -->
+<section class="demo d3" id="d3">
+  <div class="cover">
+    <div class="cover-in" id="coverIn">
+      <div class="cover-screen">
+        <h1 class="word">صنايعي<span class="kashida" aria-hidden="true"></span>المحتوى</h1>
+        <div class="below">
+          <p class="name">MUSTAFA MAHMOUD</p>
+          <p class="roles">Content Strategist · Content Marketer · Content Lead</p>
+        </div>
+      </div>
+      <div class="after">
+        <h2>محتوى تجريبي بعد أول سكرول</h2>
+        <p>الشاشة الافتتاحية اترفعت لفوق مرة واحدة، وده المحتوى اللي تحتها. مفيش سكرول مقفول ومفيش حركة لانهائية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="errbadge" id="errbadge">console errors: 0</div>
+
+<script>
+(function(){
+  var errs = [];
+  function log(kind, msg){
+    errs.push(kind + ": " + msg);
+    var b = document.getElementById("errbadge");
+    if (b){ b.textContent = "console errors: " + errs.length; b.classList.add("bad"); }
+    window.__demoErrors = errs;
+  }
+  window.__demoErrors = errs;
+  window.addEventListener("error", function(e){ log("error", (e.message || "resource") + " @ " + (e.filename || "")); });
+  window.addEventListener("unhandledrejection", function(e){ log("promise", String(e.reason)); });
+  var ce = console.error.bind(console);
+  console.error = function(){ log("console.error", Array.prototype.slice.call(arguments).join(" ")); ce.apply(console, arguments); };
+
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* start everything only after the Arabic webfont is ready */
+  function start(){
+    document.documentElement.classList.add("play");
+    var d3 = document.getElementById("d3");
+    requestAnimationFrame(function(){ if (d3) d3.classList.add("settled"); });
+    measure();
+  }
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(start);
+  } else {
+    window.addEventListener("load", start);
+  }
+  /* safety: if fonts hang, still start after 2.5s */
+  setTimeout(function(){ if (!document.documentElement.classList.contains("play")) start(); }, 2500);
+
+  /* ---------- idea 1: 18% parallax ---------- */
+  var d1word = document.querySelector(".d1 .word");
+  var d1 = document.getElementById("d1");
+
+  /* ---------- idea 2: pin + scrub ---------- */
+  var zone = document.querySelector(".d2 .pinzone");
+  var word2 = document.getElementById("word2");
+  var slot = document.getElementById("slot");
+  var below2 = document.getElementById("below2");
+  var geo = null;
+
+  function measure(){
+    if (!zone || !word2 || !slot) return;
+    var prev = word2.style.transform;
+    word2.style.transform = "none";
+    var wr = word2.getBoundingClientRect();
+    var sr = slot.getBoundingClientRect();
+    geo = {
+      sx: wr.width ? (sr.width / wr.width) : .2,
+      dx: (sr.left + sr.width/2) - (wr.left + wr.width/2),
+      dy: (sr.top + sr.height/2) - (wr.top + wr.height/2),
+      origin: (sr.left + sr.width/2)
+    };
+    word2.style.transform = prev || "none";
+  }
+  window.addEventListener("resize", measure);
+
+  /* ---------- idea 3: one-shot lift ---------- */
+  var d3 = document.getElementById("d3");
+  var coverIn = document.getElementById("coverIn");
+
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+
+  function frame(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+
+    if (d1word && d1 && !reduced){
+      var r1 = d1.getBoundingClientRect();
+      var p1 = clamp(-r1.top / Math.max(1, r1.height), 0, 1);
+      d1word.style.transform = "translate3d(0," + (p1 * 18).toFixed(2) + "%,0)";
+    }
+
+    if (zone && word2 && geo && !reduced){
+      var rz = zone.getBoundingClientRect();
+      var span = Math.max(1, zone.offsetHeight - window.innerHeight);
+      var p = clamp((-rz.top) / span, 0, 1);
+      var e = p * p * (3 - 2 * p);
+      var s = 1 + (geo.sx - 1) * e;
+      word2.style.transform = "translate3d(" + (geo.dx * e).toFixed(2) + "px," + (geo.dy * e).toFixed(2) + "px,0) scale(" + s.toFixed(4) + ")";
+      if (slot) slot.style.opacity = p > .82 ? "1" : "0";
+      if (below2) below2.style.opacity = String(1 - clamp(e * 1.6, 0, 1));
+    }
+
+    if (d3 && coverIn && !reduced){
+      var r3 = d3.getBoundingClientRect();
+      var p3 = clamp((-r3.top) / Math.max(1, window.innerHeight), 0, 1);
+      coverIn.style.transform = "translate3d(0," + (-p3 * 100).toFixed(2) + "vh,0)";
+    }
+    ticking = false;
+  }
+  var ticking = false;
+  function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("load", function(){ measure(); frame(); });
+
+  /* ---------- switcher active state ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".sw a"));
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-t") === en.target.id); });
+      });
+    }, {threshold:.4});
+    ["d1","d2","d3"].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  links.forEach(function(a){
+    a.addEventListener("click", function(ev){
+      ev.preventDefault();
+      var el = document.querySelector(a.getAttribute("href"));
+      if (el) el.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+    });
+  });
+})();
+</script>
+</body>
+</html>
