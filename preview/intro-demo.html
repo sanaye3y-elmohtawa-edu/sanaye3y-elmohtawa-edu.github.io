@@ -4,7 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>افتتاحية — ٣ أفكار تجريبية</title>
+<title>افتتاحية — ٤ أفكار تجريبية</title>
+<meta name="demo-version" content="20261217-4" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
@@ -147,6 +148,27 @@
     background:rgba(20,17,15,.9);color:#f7f4ef;
   }
   .errbadge.bad{background:#b23a1e}
+  /* ---------- idea 4 ---------- */
+  .d4 .pinzone{height:340vh}
+  .mini4{justify-content:space-between;gap:14px}
+  .pslot{display:block;width:44px;height:44px;border-radius:50%;flex:0 0 auto;background:rgba(20,17,15,.06)}
+  .photo4{
+    --pz:clamp(170px,20vw,250px);
+    position:fixed;left:0;top:0;width:var(--pz);height:var(--pz);
+    border-radius:50%;object-fit:cover;object-position:50% 45%;
+    transform-origin:0 0;transform:translate3d(-999px,-999px,0);
+    opacity:0;z-index:20;pointer-events:none;
+    box-shadow:0 18px 50px rgba(20,17,15,.24);
+    will-change:transform,opacity;
+  }
+  .d4 .pin-stage{overflow:hidden}
+  .d4 .word{will-change:transform;transform-origin:center top}
+  @media(max-width:700px){
+    .mini4{gap:10px}
+    .pslot{width:40px;height:40px}
+    .d4 .mini .slot{font-size:15px}
+    .photo4{--pz:clamp(150px,52vw,200px)}
+  }
 </style>
 </head>
 <body>
@@ -154,6 +176,7 @@
   <a href="#d1" data-t="d1">١</a>
   <a href="#d2" data-t="d2">٢</a>
   <a href="#d3" data-t="d3">٣</a>
+  <a href="#d4" data-t="d4">٤</a>
 </nav>
 
 <!-- ============ idea 1 ============ -->
@@ -208,6 +231,26 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- ============ idea 4 ============ -->
+<section class="demo d4" id="d4">
+  <div class="pinzone">
+    <header class="mini mini4"><span class="slot" id="slot4">صنايعي المحتوى</span><span class="pslot" id="pslot4" aria-hidden="true"></span></header>
+    <div class="pin-stage">
+      <h1 class="word" id="word4">صنايعي المحتوى</h1>
+      <div class="below" id="below4">
+        <p class="name">MUSTAFA MAHMOUD</p>
+        <p class="roles">Content Strategist · Content Marketer · Content Lead</p>
+      </div>
+      <div class="dock-copy" id="dockCopy4">
+        <h2>Here is a selection of my work</h2>
+        <p>The word sits right in the header and the portrait sits left, then the content follows.</p>
+        <p>Neutral placeholder text, used only to judge the transition.</p>
+      </div>
+    </div>
+  </div>
+  <img class="photo4" id="photo4" src="/assets/mustafa-portrait-orange.jpg" alt="Mustafa Mahmoud" />
 </section>
 
 <div class="errbadge" id="errbadge">console errors: 0</div>
@@ -269,7 +312,61 @@
     };
     word2.style.transform = prev || "none";
   }
-  window.addEventListener("resize", measure);
+  window.addEventListener("resize", function(){ measure(); measure4(); });
+
+/* ---------- idea 4: word docks right, portrait docks left ---------- */
+  var zone4 = document.querySelector(".d4 .pinzone");
+  var word4 = document.getElementById("word4");
+  var slot4 = document.getElementById("slot4");
+  var photo4 = document.getElementById("photo4");
+  var pslot4 = document.getElementById("pslot4");
+  var below4 = document.getElementById("below4");
+  var stage4 = document.querySelector(".d4 .pin-stage");
+  var geo4 = null;
+
+  function measure4(){
+    if (!zone4 || !word4 || !slot4 || !photo4 || !pslot4 || !stage4) return;
+    var pw = word4.style.transform;
+    word4.style.transform = "none";
+    var wr = word4.getBoundingClientRect();
+    var sr = slot4.getBoundingClientRect();
+    var st = stage4.getBoundingClientRect();
+    var tr = pslot4.getBoundingClientRect();
+    var pz = photo4.getBoundingClientRect().width || 1;
+    geo4 = {
+      wsx: wr.width ? (sr.width / wr.width) : .2,
+      wdx: (sr.left + sr.width/2) - (wr.left + wr.width/2),
+      wdy: (sr.top + sr.height/2) - (wr.top + wr.height/2),
+      px: st.left + st.width/2 - pz/2,
+      py: st.top + st.height*0.44 - pz/2,
+      tx: tr.left,
+      ty: tr.top,
+      ts: pz ? (tr.width / pz) : .2,
+      pz: pz
+    };
+    word4.style.transform = pw || "none";
+    if (reduced){ paint4(1); }
+  }
+
+  function paint4(p4){
+    if (!geo4 || !word4 || !photo4) return;
+    var eA = clamp(p4 / .45, 0, 1); eA = eA*eA*(3-2*eA);
+    var sA = 1 + (geo4.wsx - 1) * eA;
+    word4.style.transform = "translate3d(" + (geo4.wdx*eA).toFixed(2) + "px," + (geo4.wdy*eA).toFixed(2) + "px,0) scale(" + sA.toFixed(4) + ")";
+    if (slot4) slot4.style.opacity = p4 > .40 ? "1" : "0";
+    var f = clamp((p4 - .42) / .12, 0, 1);
+    var eB = clamp((p4 - .54) / .42, 0, 1); eB = eB*eB*(3-2*eB);
+    var sB = 1 + (geo4.ts - 1) * eB;
+    var x = geo4.px + (geo4.tx - geo4.px) * eB;
+    var y = geo4.py + (geo4.ty - geo4.py) * eB;
+    var rz = zone4 ? zone4.getBoundingClientRect() : null;
+    var vis = rz && rz.bottom > 0 && rz.top < window.innerHeight ? 1 : 0;
+    photo4.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) scale(" + ((.9 + .1*f) * sB).toFixed(4) + ")";
+    photo4.style.opacity = (f * vis).toFixed(3);
+    var dc4 = document.getElementById("dockCopy4");
+    if (dc4) dc4.style.opacity = p4 > .93 ? "1" : "0";
+    if (below4) below4.style.opacity = String(1 - clamp(eA * 1.6, 0, 1));
+  }
 
   /* ---------- idea 3: one-shot lift ---------- */
   var d3 = document.getElementById("d3");
@@ -299,6 +396,13 @@
       if (below2) below2.style.opacity = String(1 - clamp(e * 1.6, 0, 1));
     }
 
+if (zone4 && geo4 && !reduced){
+      var rz4 = zone4.getBoundingClientRect();
+      var span4 = Math.max(1, zone4.offsetHeight - window.innerHeight);
+      var p4 = clamp((-rz4.top) / span4, 0, 1);
+      paint4(p4);
+    }
+
     if (d3 && coverIn && !reduced){
       var r3 = d3.getBoundingClientRect();
       var p3 = clamp((-r3.top) / Math.max(1, window.innerHeight), 0, 1);
@@ -309,7 +413,7 @@
   var ticking = false;
   function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener("scroll", onScroll, {passive:true});
-  window.addEventListener("load", function(){ measure(); frame(); });
+  window.addEventListener("load", function(){ measure(); measure4(); frame(); });
 
   /* ---------- switcher active state ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll(".sw a"));
@@ -320,7 +424,7 @@
         links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-t") === en.target.id); });
       });
     }, {threshold:.4});
-    ["d1","d2","d3"].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+    ["d1","d2","d3","d4"].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
   }
   links.forEach(function(a){
     a.addEventListener("click", function(ev){
