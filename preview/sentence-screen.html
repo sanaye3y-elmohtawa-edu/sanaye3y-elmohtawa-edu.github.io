@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Sentence screen — demo</title>
+<style>
+  :root{
+    --cream:#f4efec;
+    --ink:#14110f;
+    --muted:#6b5b57;
+    --line:rgba(20,17,15,.12);
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);
+    font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+  /* ---------- 01 : sentence + photo, one full screen ---------- */
+  .s1{
+    min-height:100svh;min-height:100dvh;
+    display:grid;grid-template-columns:1.02fr .98fr;
+    align-items:center;gap:clamp(36px,4.4vw,84px);
+    padding:clamp(26px,4vh,60px) clamp(26px,5vw,88px);
+  }
+  .s1 .txt{min-width:0}
+  .s1 .sentence{
+    margin:0;font-family:var(--sans);font-weight:800;
+    font-size:clamp(42px,5.4vw,88px);line-height:1.08;letter-spacing:0;
+    max-width:15ch;text-wrap:balance;
+  }
+  .s1 .ph{
+    margin:0;justify-self:end;
+    height:min(84svh,760px);aspect-ratio:4/5;
+    border-radius:20px;overflow:hidden;
+    box-shadow:0 26px 64px rgba(20,17,15,.18);
+  }
+  .s1 .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+
+  /* one quiet entrance, once */
+  .s1 .sentence,.s1 .ph{opacity:0;transform:translateY(14px);
+    transition:opacity .5s ease-out,transform .5s ease-out}
+  .s1.in .sentence,.s1.in .ph{opacity:1;transform:none}
+  .s1.in .ph{transition-delay:.09s}
+
+  /* ---------- 02 : the handoff into the cases ---------- */
+  .s2{padding:clamp(56px,9vh,130px) clamp(26px,5vw,88px) clamp(80px,12vh,170px)}
+  .s2 .reveal{opacity:0;transform:translateY(24px);
+    transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+  .s2.in .reveal{opacity:1;transform:none}
+  .s2 .lead{
+    margin:0 0 clamp(28px,4vw,54px);max-width:52ch;
+    font-size:clamp(19px,2.05vw,29px);line-height:1.36;font-weight:500;
+  }
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
+  .card{
+    background:#fbf8f6;border:1px solid var(--line);border-radius:18px;
+    padding:clamp(20px,2.1vw,32px);min-width:0;
+  }
+  .card .no{display:block;font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--muted)}
+  .card h3{margin:.7em 0 .45em;font-size:clamp(17px,1.65vw,23px);line-height:1.25;font-weight:800}
+  .card p{margin:0;font-size:clamp(13.5px,1.1vw,16.5px);line-height:1.5;color:var(--muted)}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:860px){
+    .s1{grid-template-columns:1fr;gap:22px;align-content:center;
+        padding:18px 20px 30px}
+    .s1 .ph{order:-1;justify-self:stretch;width:100%;height:min(54svh,430px);aspect-ratio:auto}
+    .s1 .sentence{font-size:clamp(33px,9.2vw,44px);line-height:1.12;max-width:100%}
+    .cards{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .s1 .sentence,.s1 .ph,.s2 .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<section class="s1" id="s1">
+  <div class="txt">
+    <p class="sentence">I don't just write what a brand says.</p>
+  </div>
+  <figure class="ph">
+    <img src="../assets/mustafa-coffee-teal.jpg" alt="Mustafa Mahmoud">
+  </figure>
+</section>
+
+<section class="s2" id="s2">
+  <div class="reveal">
+    <p class="lead">Here is a selection of my work across educational personal brands, learning platforms, academies, and programs.</p>
+    <div class="cards">
+      <article class="card">
+        <span class="no">01</span>
+        <h3 dir="auto">Mr. Rabea Elgamhoudy</h3>
+        <p>Building an Educational Personal Brand Beyond the Classroom</p>
+      </article>
+      <article class="card">
+        <span class="no">02</span>
+        <h3 dir="auto">Aljamea Academy</h3>
+        <p>Connecting Students' Needs with a Complete Learning Experience</p>
+      </article>
+      <article class="card">
+        <span class="no">03</span>
+        <h3 dir="auto">Mr. Mohamed Shehata</h3>
+        <p>Turning a Teacher's Expertise into Relevant Content</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function(){
+    var s1=document.getElementById('s1'), s2=document.getElementById('s2');
+    requestAnimationFrame(function(){ s1.classList.add('in'); });
+    if(!('IntersectionObserver' in window)){ s2.classList.add('in'); return; }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ s2.classList.add('in'); io.unobserve(s2); } });
+    },{threshold:.22});
+    io.observe(s2);
+  })();
+</script>
+</body>
+</html>
