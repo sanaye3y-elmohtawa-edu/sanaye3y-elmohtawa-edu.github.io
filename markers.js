@@ -12,6 +12,7 @@
     ["#caps", "have a job to do"],
     ["#contact", "teacher personal brands"]
   ];
+  var SEL = "mark.hl,strong.hlb";
   var timer = null, busy = false, runs = 0;
 
   function textNodes(el) {
@@ -20,12 +21,21 @@
     return out;
   }
 
+  function alreadyDone(el, phrase) {
+    var ex = el.querySelectorAll(SEL);
+    for (var i = 0; i < ex.length; i++) {
+      if ((ex[i].textContent || "").trim() === phrase) return true;
+    }
+    return false;
+  }
+
   function bestEl(root, phrase) {
     var best = null;
     var list = root.querySelectorAll("p,h2,h3,li,figcaption");
     for (var i = 0; i < list.length; i++) {
       var el = list[i], t = el.textContent || "";
       if (t.indexOf(phrase) < 0) continue;
+      if (alreadyDone(el, phrase)) continue;
       if (!best || t.length < best.textContent.length) best = el;
     }
     return best;
@@ -49,16 +59,16 @@
     var r = document.createRange();
     r.setStart(sNode, sOff);
     r.setEnd(eNode, eOff);
-    var el2 = document.createElement(kind === "hl" ? "mark" : "strong");
-    el2.className = kind === "hl" ? "hl" : "hlb";
+    var box = document.createElement(kind === "hl" ? "mark" : "strong");
+    box.className = kind === "hl" ? "hl" : "hlb";
     try {
-      el2.appendChild(r.extractContents());
-      r.insertNode(el2);
+      box.appendChild(r.extractContents());
+      r.insertNode(box);
       return true;
     } catch (e) { return false; }
   }
 
-  function count() { return document.querySelectorAll("mark.hl,strong.hlb").length; }
+  function count() { return document.querySelectorAll(SEL).length; }
 
   function run() {
     if (busy || runs > 200) return;
