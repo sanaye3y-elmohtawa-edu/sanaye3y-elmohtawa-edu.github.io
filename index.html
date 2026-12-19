@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#f4efec" />
     <title>Mustafa Mahmoud — صنايعي المحتوى</title>
-    <!-- edu version: e1 -->
+    <!-- edu version: e2 -->
     <meta name="description" content="Mustafa Mahmoud, صنايعي المحتوى. Content strategist, content marketer and content lead: 5+ years across the Egyptian, Gulf and global markets, 40+ brands." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Mustafa Mahmoud — صنايعي المحتوى" />
@@ -96,7 +96,8 @@
         .mxC-p h3 { font-size: 32px; margin-bottom: 12px; }
         .mxC-p p { font-size: 15px; line-height: 1.55; max-width: 31ch; }
       }
-      #caps { padding-top: 72px !important; padding-bottom: 56px !important; }
+      /* the section title clears the sticky bar when the section starts */
+      #caps { padding-top: 96px !important; padding-bottom: 56px !important; }
       html.mx-c #caps .caps-grid,
       html.mx-c #caps .caps-cta,
       html.mx-c #caps .caps-cta-arrow { display: none !important; }
@@ -143,7 +144,7 @@
 <script>
 /* header lockup: the badge sits on the left of the bar and stays there with the scroll */
 (function () {
-  var SRC = '/assets/mustafa-portrait-orange.jpg?v=e1';
+  var SRC = '/assets/mustafa-portrait-orange.jpg?v=e2';
   function build() {
     var bar = document.querySelector('.topbar');
     if (!bar) return false;
@@ -169,7 +170,7 @@
 /* C: scroll-driven. The portrait stays; one skill at a time fades through as the page scrolls.
    The six skills are read from the page itself, so the copy is never rewritten. */
 (function () {
-  var IMG = '/assets/portrait-cut.png?v=e1';
+  var IMG = '/assets/portrait-cut.png?v=e2';
   function build() {
     var sec = document.querySelector('#caps');
     if (!sec) return false;
