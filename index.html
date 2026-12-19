@@ -4,7 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f4efec" />
     <title>Mustafa Mahmoud — صنايعي المحتوى</title>
+    <!-- edu version: e1 -->
     <meta name="description" content="Mustafa Mahmoud, صنايعي المحتوى. Content strategist, content marketer and content lead: 5+ years across the Egyptian, Gulf and global markets, 40+ brands." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Mustafa Mahmoud — صنايعي المحتوى" />
@@ -53,6 +58,48 @@
 
       .cm-panel .case-prose { color: inherit !important; }
 
+
+      /* header lockup: the badge on the left, the wordmark on the right, both stay with the scroll */
+      .topbar { align-items: center; }
+      .topbar .mx-hb { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; flex: 0 0 auto; display: block; }
+      .topbar .mx-hb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; border-radius: 50%; display: block; }
+      .topbar .brand { opacity: 1 !important; }
+      .topbar .brand-ar { font-family: ArefRuqaaSite, "Aref Ruqaa", serif !important; font-size: 16px !important; letter-spacing: 0 !important; }
+      @media (max-width: 860px) { .topbar .brand-ar { font-size: 15px !important; } }
+      /* C: the portrait holds still in the middle of the section and the six skills arrive one at a time */
+      .mxC-scroll { position: relative; height: calc(6 * 100vh); }
+      .mxC-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; box-sizing: border-box;
+        padding-top: 83px;
+        display: flex; flex-direction: column; justify-content: flex-end; }
+      .mxC-fig { position: relative; flex: 1 1 auto; min-height: 0; margin-top: 18px; }
+      .mxC-fig::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: 74%; height: 62%; pointer-events: none;
+        background: radial-gradient(closest-side, rgba(232,160,80,.10), rgba(232,160,80,.03) 55%, rgba(232,160,80,0) 100%); }
+      /* the cut portrait: never cropped. contain keeps its own ratio inside the figure box */
+      .mxC-img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 50%; }
+      .mxC-copy { position: relative; flex: 0 0 auto; height: 27vh; text-align: center; }
+      .mxC-copy::before { content: ''; position: absolute; left: 50%; top: 0; width: 58px; height: 2px;
+        transform: translateX(-50%); background: var(--mx-accent); opacity: 1; }
+      .mxC-p { position: absolute; left: 0; right: 0; top: 26px; padding: 0 7vw; pointer-events: none;
+        opacity: 0; transform: translateY(var(--sh, 0px)); will-change: opacity, transform; }
+      .mxC-p .n { display: block; font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(15px, 1.5vw, 19px); letter-spacing: .2em; color: var(--mx-accent); margin-bottom: 10px; }
+      .mxC-p h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+        font-size: clamp(32px, 4.6vw, 62px); line-height: 1.05; letter-spacing: -.01em;
+        color: #f7f4ef; margin: 0 0 14px; }
+      .mxC-p p { font-size: clamp(15px, 1.15vw, 18px); line-height: 1.6; color: #b6ada4;
+        margin: 0 auto; max-width: 44ch; text-wrap: pretty; }
+      @media (max-width: 860px) {
+        .mxC-copy { height: 32vh; }
+        .mxC-p { top: 22px; padding: 0 6vw; }
+        .mxC-p h3 { font-size: 32px; margin-bottom: 12px; }
+        .mxC-p p { font-size: 15px; line-height: 1.55; max-width: 31ch; }
+      }
+      #caps { padding-top: 72px !important; padding-bottom: 56px !important; }
+      html.mx-c #caps .caps-grid,
+      html.mx-c #caps .caps-cta,
+      html.mx-c #caps .caps-cta-arrow { display: none !important; }
     </style>
     <script type="module" crossorigin src="./assets/4-2-3-index-edu11.js?v=20261217y"></script> <script defer src="./assets/4-results-visuals.js?v=20261217y"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DmGBj3sZ.css">
@@ -93,5 +140,109 @@
 })();
 </script>
 <script defer src="./assets/9-work-hero.js?v=20261217h10"></script>
+<script>
+/* header lockup: the badge sits on the left of the bar and stays there with the scroll */
+(function () {
+  var SRC = '/assets/mustafa-portrait-orange.jpg?v=e1';
+  function build() {
+    var bar = document.querySelector('.topbar');
+    if (!bar) return false;
+    if (bar.querySelector('.mx-hb')) return true;
+    var a = document.createElement('a');
+    a.className = 'mx-hb'; a.href = '#top'; a.setAttribute('aria-label', 'Mustafa Mahmoud');
+    var im = document.createElement('img');
+    im.src = SRC; im.alt = ''; im.setAttribute('aria-hidden', 'true');
+    a.appendChild(im);
+    bar.insertBefore(a, bar.firstChild);
+    return true;
+  }
+  var t = setInterval(function () { if (build()) clearInterval(t); }, 200);
+  setTimeout(function () { clearInterval(t); }, 12000);
+  try {
+    var mo = new MutationObserver(function () { build(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 12000);
+  } catch (e) {}
+})();
+</script>
+<script>
+/* C: scroll-driven. The portrait stays; one skill at a time fades through as the page scrolls.
+   The six skills are read from the page itself, so the copy is never rewritten. */
+(function () {
+  var IMG = '/assets/portrait-cut.png?v=e1';
+  function build() {
+    var sec = document.querySelector('#caps');
+    if (!sec) return false;
+    if (sec.querySelector('.mxC-scroll')) return true;
+    var grid = sec.querySelector('.caps-grid');
+    if (!grid) return false;
+    var caps = [].slice.call(grid.children).filter(function (n) { return n.classList && n.classList.contains('cap'); });
+    if (caps.length !== 6) return false;
+    var data = caps.map(function (c) {
+      var n = c.querySelector('.cap-n'), h = c.querySelector('h3'), p = c.querySelector('p');
+      return { n: n ? n.textContent.trim() : '', t: h ? h.textContent.trim() : '', p: p ? p.textContent.trim() : '' };
+    });
+    var scroller = document.createElement('div'); scroller.className = 'mxC-scroll';
+    var stage = document.createElement('div'); stage.className = 'mxC-stage';
+    var fig = document.createElement('div'); fig.className = 'mxC-fig';
+    var img = document.createElement('img'); img.className = 'mxC-img'; img.src = IMG; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    fig.appendChild(img);
+    var copy = document.createElement('div'); copy.className = 'mxC-copy';
+    stage.appendChild(fig); stage.appendChild(copy);
+    var panels = [];
+    data.forEach(function (d) {
+      var el = document.createElement('div'); el.className = 'mxC-p';
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = d.n;
+      var h = document.createElement('h3'); h.textContent = d.t;
+      var p = document.createElement('p'); p.textContent = d.p;
+      el.appendChild(n); el.appendChild(h); el.appendChild(p);
+      copy.appendChild(el); panels.push(el);
+    });
+    scroller.appendChild(stage);
+    document.documentElement.classList.add('mx-c');
+    grid.style.display = 'none';
+    sec.appendChild(scroller);
+    function dropOld() {
+      var s = document.querySelector('#caps'); if (!s) return;
+      [].slice.call(s.querySelectorAll('.caps-grid, .caps-cta, .caps-cta-arrow')).forEach(function (n) {
+        if (n.parentNode) { try { n.parentNode.removeChild(n); } catch (e) {} }
+      });
+    }
+    dropOld();
+    [250, 600, 1100, 1800, 2600, 3600, 5000].forEach(function (ms) { setTimeout(dropOld, ms); });
+    try {
+      var mo = new MutationObserver(function () { dropOld(); });
+      mo.observe(document.querySelector('#caps'), { childList: true, subtree: true });
+      setTimeout(function () { mo.disconnect(); }, 9000);
+    } catch (e) {}
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var vh = window.innerHeight;
+      var r = scroller.getBoundingClientRect();
+      var span = scroller.offsetHeight - vh;
+      if (span < 1) return;
+      var p = (-r.top) / span * (panels.length - 1);
+      p = Math.max(0, Math.min(panels.length - 1, p));
+      panels.forEach(function (el, i) {
+        var d = p - i;
+        var ad = Math.abs(d);
+        var a = (0.56 - ad) / 0.26;
+        a = a < 0 ? 0 : (a > 1 ? 1 : a);
+        a = a * a * (3 - 2 * a);
+        el.style.opacity = a.toFixed(3);
+        el.style.setProperty('--sh', (d * 14).toFixed(1) + 'px');
+      });
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', paint);
+    paint();
+    return true;
+  }
+  var t = setInterval(function () { if (build()) clearInterval(t); }, 200);
+  setTimeout(function () { clearInterval(t); }, 12000);
+})();
+</script>
 </body>
 </html>
