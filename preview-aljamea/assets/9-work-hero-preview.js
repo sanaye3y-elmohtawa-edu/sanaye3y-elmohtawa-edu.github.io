@@ -323,10 +323,11 @@
     S.c0 = S.mob ? 72 : 96;
     S.c1 = S.mob ? 34 : 36;
     S.cx0 = r.left + r.width / 2 - S.c0 / 2;
-    S.cy0 = r.top + r.height - S.c0 * 0.45;
+    S.cy0 = r.top + r.height - S.c0 * 0.45 + sy;
     S.cx1 = Math.round(vw * 0.06);
     S.cy1 = Math.round(hbR.top + hbR.height / 2 - S.c1 / 2);
-    S.dockAt = 0.34 * vh;
+    S.travel = Math.max(160, Math.round(vh * 0.26));
+    S.outAt = null;
     S.ready = true;
     return true;
   }
@@ -334,13 +335,21 @@
     style();
     if (!measure()) return;
     var sy = window.pageYOffset || doc.documentElement.scrollTop || 0;
-    var Ec = sm(c01(sy / S.dockAt));
+    /* preview (23 Dec, v5): nothing enters the header until the big wordmark has
+       completely left the screen. The circle and the header wordmark fade in only
+       after that, so two wordmarks or two portraits are never on screen together. */
+    var w = q('h1.rbi-word');
+    var wb = w ? w.getBoundingClientRect().bottom : 0;
+    if (wb > 2) S.outAt = null;
+    if (S.outAt === null && wb <= 2) S.outAt = sy;
+    var t = (S.outAt === null) ? 0 : c01((sy - S.outAt) / S.travel);
+    var Ec = sm(t);
     var f = S.fig, cS = S.c0 + (S.c1 - S.c0) * Ec;
     f.style.width = cS.toFixed(1) + 'px';
     f.style.height = cS.toFixed(1) + 'px';
     f.style.transform = 'translate3d(' + (S.cx0 + (S.cx1 - S.cx0) * Ec).toFixed(1) + 'px,' + (S.cy0 + (S.cy1 - S.cy0) * Ec).toFixed(1) + 'px,0)';
-    f.style.opacity = Math.min(1, sy / 70).toFixed(3);
-    doc.documentElement.classList.toggle('hdr-docked', sy > S.dockAt * 0.9);
+    f.style.opacity = ((S.outAt === null) ? 0 : Math.min(1, (sy - S.outAt) / 80)).toFixed(3);
+    doc.documentElement.classList.toggle('hdr-docked', t > 0.82);
   }
   window.__hdrEdu = tick;
   window.addEventListener('scroll', tick, { passive: true });
