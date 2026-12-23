@@ -318,6 +318,16 @@
           get: function () { return hidden || ''; },
           set: function (v) { hidden = v; }
         });
+        /* same for opacity: the education script fades the word out at ~40% of its own
+           progress, which leaves the screen with nothing but a floating circle while the
+           word is still flying. Main never fades the word, so it stays opaque here. */
+        var op0 = own.opacity;
+        Object.defineProperty(own, 'opacity', {
+          configurable: true,
+          get: function () { return op0; },
+          set: function (v) { op0 = '1'; }
+        });
+        own.opacity = '1';
       } catch (e) { }
     })(w0);
     w0.parentNode.insertBefore(sp0, w0);
