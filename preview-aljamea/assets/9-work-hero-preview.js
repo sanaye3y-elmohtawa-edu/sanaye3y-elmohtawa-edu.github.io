@@ -355,7 +355,12 @@
     doc.documentElement.classList.toggle('hdr-docked', op > 0.85);
   }
   window.__hdrEdu = tick;
-  window.addEventListener('scroll', tick, { passive: true });
+  /* v8: update in a rAF after the scroll event. Reading layout inside the scroll
+     handler can return the pre-scroll position in this browser, which left the
+     header blank after a fast scroll. rAF always runs after layout. */
+  var sraf = 0;
+  function skick() { if (!sraf) sraf = requestAnimationFrame(function () { sraf = 0; tick(); }); }
+  window.addEventListener('scroll', skick, { passive: true });
   window.addEventListener('resize', function () { S.ready = false; tick(); });
   doc.addEventListener('DOMContentLoaded', tick);
   setTimeout(tick, 50); setTimeout(tick, 400); setTimeout(tick, 1200); setTimeout(tick, 2500);
