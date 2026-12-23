@@ -619,3 +619,35 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* ============================================================================
+   preview-only pass (23 Dec, v4): the hero word behaves exactly like the live
+   main site's wordmark. On main the wordmark sits in the page and simply
+   scrolls up and away; only the portrait circle travels into the header.
+   The shared intro script (assets/5-rb-intro.js, used by production) shrinks
+   the word and flies it into the top-right corner. That is overridden here,
+   from this preview-only file, so the transition reads as one logo movement.
+   Copy, sizes and the word itself are untouched.
+   ============================================================================ */
+(function () {
+  if (window.__rbiWordMatch) return;
+  window.__rbiWordMatch = 1;
+  var doc = document;
+  function apply() {
+    var w = doc.getElementById('rbiWord'), b = doc.getElementById('rbiBelow');
+    if (!w) return;
+    var sy = window.pageYOffset || doc.documentElement.scrollTop || 0;
+    w.style.setProperty('transform', 'translate3d(0,' + (-sy).toFixed(1) + 'px,0)', 'important');
+    w.style.setProperty('opacity', '1', 'important');
+    if (b) {
+      b.style.setProperty('transform', 'translate3d(0,' + (-sy).toFixed(1) + 'px,0)', 'important');
+      var o = 1 - Math.min(1, Math.max(0, (sy - 20) / 120));
+      b.style.setProperty('opacity', o.toFixed(3), 'important');
+    }
+  }
+  function loop() { apply(); requestAnimationFrame(loop); }
+  window.addEventListener('scroll', apply, { passive: true });
+  window.addEventListener('resize', apply);
+  setTimeout(apply, 60); setTimeout(apply, 400); setTimeout(apply, 1200); setTimeout(apply, 2600);
+  requestAnimationFrame(loop);
+})();
