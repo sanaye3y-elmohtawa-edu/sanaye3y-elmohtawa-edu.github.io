@@ -349,7 +349,7 @@
 
   var DIRS = {
     1: {
-      paper: '#f4efec', ink: '#14110f', accent: '#b23a1e', muted: '#5c534d', soft: '#8a7a72',
+      paper: '#f4efec', ink: '#14110f', body: '#2f2823', accent: '#b23a1e', muted: '#5c534d', soft: '#8a7a72',
       ring: 'rgba(186,152,132,.85)', dash: '3 9', ringW: 2,
       fonts: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600&display=swap',
       o1: 'font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:clamp(32px,4.2vw,62px);line-height:1.03;letter-spacing:-.012em',
@@ -360,7 +360,7 @@
       lede: 'font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:clamp(18px,2.1vw,31px);line-height:1.18;letter-spacing:-.004em'
     },
     2: {
-      paper: '#f2ebe5', ink: '#12100e', accent: '#a0341c', muted: '#584c44', soft: '#84706a',
+      paper: '#f2ebe5', ink: '#12100e', body: '#2f2823', accent: '#a0341c', muted: '#584c44', soft: '#84706a',
       ring: 'rgba(170,138,116,.85)', dash: '4 8', ringW: 2.8,
       fonts: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,900;1,9..144,600&family=Inter:wght@400;500;600&display=swap',
       o1: 'font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(30px,4vw,60px);line-height:1.0;letter-spacing:-.02em',
@@ -371,7 +371,7 @@
       lede: 'font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(17px,1.85vw,27px);line-height:1.16;letter-spacing:-.01em'
     },
     3: {
-      paper: '#f3f0ed', ink: '#100f0e', accent: '#aa3c20', muted: '#54504c', soft: '#7e7872',
+      paper: '#f3f0ed', ink: '#100f0e', body: '#2f2823', accent: '#aa3c20', muted: '#54504c', soft: '#7e7872',
       ring: 'rgba(168,162,156,.9)', dash: 'none', ringW: 1.6,
       fonts: 'https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap',
       o1: 'font-family:"Archivo Black",Archivo,Helvetica,Arial,sans-serif;font-weight:400;font-size:clamp(28px,3.9vw,58px);line-height:1.04;letter-spacing:-.02em',
@@ -382,14 +382,14 @@
       lede: 'font-family:Archivo,Helvetica,Arial,sans-serif;font-weight:600;font-size:clamp(17px,1.8vw,26px);line-height:1.22;letter-spacing:-.008em'
     },
     4: {
-      paper: '#f6efe7', ink: '#18120e', accent: '#963a22', muted: '#60524a', soft: '#8e7868',
+      paper: '#f6efe7', ink: '#18120e', body: '#2f2823', accent: '#963a22', muted: '#60524a', soft: '#8e7868',
       ring: 'rgba(190,150,120,.9)', dash: '2 10', ringW: 2.2,
-      fonts: 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=IBM+Plex+Mono:wght@400;500&display=swap',
+      fonts: 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap',
       o1: 'font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:900;font-size:clamp(32px,4.2vw,62px);line-height:1.02;letter-spacing:-.01em',
       o3: 'font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;font-size:clamp(12.5px,.98vw,14px);line-height:1.5;letter-spacing:.26em',
       o2: 'font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(19px,2vw,30px);line-height:1.16',
-      o4: 'font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:400;font-size:clamp(14.5px,1.05vw,16px);line-height:1.6',
-      o5: 'font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:400;font-size:clamp(13.5px,.98vw,14.5px);line-height:1.62',
+      o4: 'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:400;font-size:clamp(16px,1.15vw,17.5px);line-height:1.6',
+      o5: 'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:400;font-size:clamp(14px,1.02vw,15px);line-height:1.65',
       lede: 'font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:900;font-size:clamp(18px,2.05vw,30px);line-height:1.2'
     }
   };
@@ -414,19 +414,19 @@
     '#top .open-side{display:contents!important}',
     '#top .oline,#top .open-lede{position:absolute!important;margin:0!important;z-index:3;text-wrap:pretty;clip-path:none!important;animation:none!important}',
     '#top .oline,#top .open-lede{position:absolute!important;margin:0!important;z-index:3;text-wrap:pretty;clip-path:none!important;animation:none!important}',
-    '#top.hero-wrap.open.seq .oline.o1{' + imp(D.o1) + ';left:5%!important;top:29.5%!important;width:25.5%!important;text-align:right!important;color:' + D.ink + '!important}',
-    '#top.hero-wrap.open.seq .oline.o3{' + imp(D.o3) + ';left:5%!important;top:17.5%!important;width:25.5%!important;text-align:right!important;text-transform:uppercase!important;color:' + D.soft + '!important}',
-    '#top.hero-wrap.open.seq .oline.o2{' + imp(D.o2) + ';left:32.5%!important;top:9.5%!important;width:35%!important;text-align:center!important;color:' + D.accent + '!important}',
-    '#top.hero-wrap.open.seq .oline.o4{' + imp(D.o4) + ';left:72.5%!important;top:22.5%!important;width:25.5%!important;text-align:left!important;color:' + D.muted + '!important}',
-    '#top.hero-wrap.open.seq .oline.o5{' + imp(D.o5) + ';left:72.5%!important;top:46.5%!important;width:25.5%!important;text-align:left!important;color:' + D.muted + '!important}',
-    '#top.hero-wrap.open.seq .open-lede{' + imp(D.lede) + ';left:19%!important;top:79.5%!important;width:62%!important;text-align:center!important;color:' + D.ink + '!important}',
+    '#top.hero-wrap.open.seq .oline.o1{' + imp(D.o1) + ';left:6%!important;top:20%!important;width:29%!important;text-align:right!important;color:' + D.ink + '!important}',
+    '#top.hero-wrap.open.seq .oline.o2{' + imp(D.o2) + ';left:6%!important;top:50%!important;width:29%!important;text-align:right!important;color:' + D.accent + '!important}',
+    '#top.hero-wrap.open.seq .oline.o3{' + imp(D.o3) + ';left:66%!important;top:19.5%!important;width:28%!important;text-align:left!important;text-transform:uppercase!important;color:' + D.soft + '!important}',
+    '#top.hero-wrap.open.seq .oline.o4{' + imp(D.o4) + ';left:66%!important;top:25%!important;width:28%!important;text-align:left!important;color:' + D.body + '!important}',
+    '#top.hero-wrap.open.seq .oline.o5{' + imp(D.o5) + ';left:66%!important;top:45%!important;width:28%!important;text-align:left!important;color:' + D.muted + '!important}',
+    '#top.hero-wrap.open.seq .open-lede{' + imp(D.lede) + ';left:18%!important;top:78%!important;width:64%!important;text-align:center!important;color:' + D.ink + '!important}',
 
     /* ---- 3. the portrait, printed into the sheet ---- */
-    '#top .open-photo{position:absolute!important;left:50%!important;top:29%!important;width:auto!important;height:47%!important;margin:0!important;transform:translateX(-50%)!important;display:block!important;z-index:1;background:none!important;border:0!important;aspect-ratio:auto!important;max-height:none!important;overflow:visible!important}',
+    '#top .open-photo{position:absolute!important;left:50%!important;top:26%!important;width:auto!important;height:45%!important;margin:0!important;transform:translateX(-50%)!important;display:block!important;z-index:1;background:none!important;border:0!important;aspect-ratio:auto!important;max-height:none!important;overflow:visible!important}',
     '#top .open-photo img{display:block!important;height:100%!important;width:auto!important;max-width:none!important;object-fit:contain!important;opacity:1!important;filter:none!important;mix-blend-mode:normal!important;border-radius:0!important;-webkit-mask-image:none!important;mask-image:none!important}',
 
     /* ---- 4. the ring ---- */
-    '#top .v4-ring{position:absolute!important;left:8%!important;top:10%!important;width:84%!important;height:82%!important;z-index:2;pointer-events:none;overflow:visible}',
+    '#top .v4-ring{position:absolute!important;left:8%!important;top:9%!important;width:84%!important;height:83%!important;z-index:2;pointer-events:none;overflow:visible}',
 
     /* ---- 5. the reveal: one beat per line, the last one holds the light ---- */
     '#top .v4-line{opacity:0!important;transform:translate3d(0,16px,0)!important;transition:opacity .95s cubic-bezier(.22,.61,.36,1),transform 1.15s cubic-bezier(.19,.72,.24,1)!important;will-change:opacity,transform}',
@@ -443,10 +443,10 @@
     '  #top .open-side{display:contents!important}',
     '  #top.hero-wrap.open.seq .oline,#top.hero-wrap.open.seq .open-lede{position:static!important;width:auto!important;max-width:none!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;text-align:left!important;margin:0!important}',
     '  #top .v4-line{opacity:1!important;transform:none!important}',
-    '  #top.hero-wrap.open.seq .oline.o3{order:1!important;font-size:13px!important;line-height:1.5!important;letter-spacing:.24em!important}',
-    '  #top.hero-wrap.open.seq .oline.o1{order:2!important;font-size:clamp(30px,8.6vw,42px)!important;line-height:1.06!important;margin-top:14px!important;text-align:left!important}',
-    '  #top.hero-wrap.open.seq .oline.o2{order:3!important;font-size:clamp(18px,5vw,24px)!important;margin-top:16px!important}',
-    '  #top .open-photo{order:4!important;position:static!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;height:auto!important;margin:22px 0 6px!important;opacity:1!important}',
+    '  #top.hero-wrap.open.seq .oline.o1{order:1!important;font-size:clamp(30px,8.6vw,42px)!important;line-height:1.06!important;margin-top:0!important;text-align:left!important}',
+    '  #top.hero-wrap.open.seq .oline.o2{order:2!important;font-size:clamp(18px,5vw,24px)!important;margin-top:14px!important}',
+    '  #top.hero-wrap.open.seq .oline.o3{order:3!important;font-size:13px!important;line-height:1.5!important;letter-spacing:.24em!important}',
+            '  #top .open-photo{order:4!important;position:static!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;height:auto!important;margin:22px 0 6px!important;opacity:1!important}',
     '  #top .open-photo img{width:100%!important;height:auto!important;max-width:100%!important}',
     '  #top .v4-ring{display:none!important}',
     '  #top.hero-wrap.open.seq .oline.o4{order:5!important;font-size:16.5px!important;line-height:1.55!important;margin-top:16px!important}',
@@ -514,7 +514,7 @@
   }
 
   /* ---------- the six beats ---------- */
-  var LINES = ['.o1', '.o3', '.o2', '.o4', '.o5', '.open-lede'];
+  var LINES = ['.o1', '.o2', '.o3', '.o4', '.o5', '.open-lede'];
   var TH = [0.02, 0.16, 0.32, 0.48, 0.64, 0.82];
   var els = [], maskEl = null, stage = null, wrap = null, done = false;
 
