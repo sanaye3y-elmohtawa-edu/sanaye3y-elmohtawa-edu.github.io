@@ -306,7 +306,9 @@
     if (!w0 || !w0.parentNode) return;
     var lk = doc.createElement('div');
     lk.id = 'rbiLk';
-    lk.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100svh;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:31';
+    /* port note: z-index 45 puts the landed word above the education topbar, which turns opaque
+       once the page is scrolled and would otherwise paint over the wordmark. */
+    lk.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100svh;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:45';
     var sp0 = doc.createElement('div');
     sp0.id = 'rbiWordSpacer';
     var r0 = w0.getBoundingClientRect();
