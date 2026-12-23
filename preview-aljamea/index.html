@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta name="robots" content="noindex, nofollow">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
@@ -10,70 +9,37 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#f4efec" />
     <title>Mustafa Mahmoud — صنايعي المحتوى</title>
-    <!-- edu version: e5 -->
+    <!-- preview version: n146 -->
     <meta name="description" content="Mustafa Mahmoud, صنايعي المحتوى. Content strategist, content marketer and content lead: 5+ years across the Egyptian, Gulf and global markets, 40+ brands." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Mustafa Mahmoud — صنايعي المحتوى" />
     <meta property="og:description" content="Content strategist, content marketer and content lead. 5+ years across the Egyptian, Gulf and global markets, 40+ brands." />
-    <meta property="og:url" content="https://sanaye3y-elmohtawa-edu.github.io/" />
-    <meta property="og:image" content="https://sanaye3y-elmohtawa-edu.github.io/og-mark.jpg" />
+    <meta property="og:url" content="https://sanaye3y-elmohtawa.github.io/" />
+    <meta property="og:image" content="https://sanaye3y-elmohtawa.github.io/og-mark.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://sanaye3y-elmohtawa-edu.github.io/og-mark.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="twitter:image" content="https://sanaye3y-elmohtawa.github.io/og-mark.jpg" />
     <style>
       html, body { margin: 0; padding: 0; background: #f4efec; overflow-x: clip; }
       body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif; }
-      .case-body { grid-template-columns: 1fr !important; }
-      .case-body .col.case-prose { max-width: none !important; width: 100% !important; }
-      .case-body ul { list-style: disc; }
-
-      .case-name, .cm-name { unicode-bidi: plaintext; }
-      [dir="auto"] { font-family: Georgia, "Times New Roman", "IBM Plex Sans Arabic", "Noto Naskh Arabic", serif; }
-      .case-name { font-size: clamp(1.7rem, 4.1vw, 3.5rem) !important; line-height: 1.1 !important; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-      .case-name[dir="auto"] { font-size: clamp(1.5rem, 3.7vw, 3.05rem) !important; line-height: 1.34 !important; }
-      .case-thesis { font-size: clamp(.98rem, 1.45vw, 1.18rem) !important; line-height: 1.42 !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-      .case-samples figure, .case-samples img { height: clamp(190px, 27vh, 330px) !important; }
-      .case-samples img { width: auto !important; height: 100% !important; object-fit: cover; }
-      .case-body { grid-template-columns: minmax(0, 68ch) !important; justify-content: start !important; }
-      .col.case-prose { max-width: 68ch !important; width: 100% !important; }
-      .col.case-prose p, .col.case-prose li { font-size: clamp(.96rem, 1.05vw, 1.06rem) !important; line-height: 1.65 !important; }
-      .col.case-prose h4 { margin: 2.1em 0 .75em !important; }
-      .col.case-prose ul { margin: 0 0 1.4em !important; padding-inline-start: 1.2em !important; }
-      .col.case-prose li { margin-bottom: .55em !important; }
-      .case-meta { color: #ded4cd !important; font-size: .95em !important; margin: 0 0 .35em !important; }
-      .cm-panel .rv, .cm-panel .rv-in, .cm-panel p, .cm-panel li { opacity: 1 !important; filter: none !important; transform: none !important; }
-      @media (max-width: 900px) { .case-samples figure, .case-samples img { height: 190px !important; } .cm-panel { padding-inline: 18px !important; } }
-      @media (max-width: 520px) { .case-name { font-size: clamp(1.35rem, 7.6vw, 1.9rem) !important; } .case-name[dir="auto"] { font-size: clamp(1.3rem, 7vw, 1.8rem) !important; } .case-thesis { font-size: .95rem !important; } .case-samples figure, .case-samples img { height: 150px !important; } }
-
-      .case-name[dir="auto"], .cm-name[dir="auto"] { font-family: Georgia, "Times New Roman", "IBM Plex Sans Arabic", "Noto Naskh Arabic", serif !important; }
-      .case-name[dir="auto"], .cm-name[dir="auto"] { text-align: start; letter-spacing: 0 !important; }
-      /* modal ink: readable dark text on the cream panel */
-      .cm-panel .cm-thesis { color: inherit !important; opacity: .78 !important; }
-      .case:not(:has(.case-samples)) { height: auto !important; }
-      .case:not(:has(.case-samples)) .case-pin { position: static !important; height: auto !important; min-height: 0 !important; }
-
-      .cm-panel .cm-content .case-prose p.case-meta { color: inherit !important; opacity: .72 !important; -webkit-text-fill-color: currentColor !important; font-size: 1rem !important; line-height: 1.55 !important; letter-spacing: .01em !important; margin: 0 0 .45rem !important; }
-      /* glyphs were being painted with a near-white text-fill; force them to follow their colour */
-      .cm-panel .b-set, .cm-panel .b-key, .cm-panel .case-meta, .cm-panel .case-prose p, .cm-panel .case-prose li, .cm-panel .cm-thesis { -webkit-text-fill-color: currentColor !important; }
-
-      .cm-panel .case-prose { color: inherit !important; }
-
-
-      /* header lockup: the badge on the left, the wordmark on the right, both stay with the scroll */
-      .topbar { align-items: center; }
-      .topbar .mx-hb { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; flex: 0 0 auto; display: block; }
-      .topbar .mx-hb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; border-radius: 50%; display: block; }
-      .topbar .brand { opacity: 1 !important; }
-      .topbar .brand-ar { font-family: ArefRuqaaSite, "Aref Ruqaa", serif !important; font-size: 16px !important; letter-spacing: 0 !important; }
-      @media (max-width: 860px) { .topbar .brand-ar { font-size: 15px !important; } }
-      /* header: the wordmark alone, the small MUSTAFA MAHMOUD line is gone */
-      .topbar .brand-en { display: none !important; }
+      /* header line: the mark and the portrait share one centre (measured on the education site) */
+      #name #lk2 { margin-top: 3.5px !important; }
+      #name .name-orange { scale: .857 !important; transform-origin: 0 0 !important; }
+      /* the intro's two caption lines belong to the opening frame only: no floating over the portrait */
+      html.mx-scrolled #name .open-titles,
+      html.mx-scrolled #name .open-market,
+      html.mx-scrolled #name .lk-cap { visibility: hidden !important; }
+      /* phones: the settled header line clears the browser's top bar so the whole portrait shows */
+      @media (max-width: 860px) {
+        html.mx-scrolled #name #lk2 { top: var(--mx-head-pad, 14px) !important; }
+        /* the 06 portrait shows whole at the column's width, with no crop */
+        #caps .caps-wrap .caps-cta { flex: 1 1 auto !important; width: 100% !important; max-width: 100% !important; height: auto !important; aspect-ratio: auto !important; align-self: stretch !important; }
+        #caps .caps-wrap .caps-cta img { width: 100% !important; height: auto !important; object-fit: contain !important; object-position: 50% 50% !important; }
+      }
+      /* no zoom arrow on the portrait in "what I bring to the table" */
+      #caps .caps-cta-arrow, #caps .caps-cta .caps-cta-arrow { display: none !important; }
       /* C: the portrait holds still in the middle of the section and the six skills arrive one at a time */
       .mxC-scroll { position: relative; height: calc(6 * 100vh); }
-      .mxC-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; box-sizing: border-box;
-        padding-top: 83px;
+      .mxC-stage { position: sticky; top: 0; height: 100vh; overflow: hidden;
         display: flex; flex-direction: column; justify-content: flex-end; }
       .mxC-fig { position: relative; flex: 1 1 auto; min-height: 0; margin-top: 18px; }
       .mxC-fig::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -100,16 +66,128 @@
         .mxC-p h3 { font-size: 32px; margin-bottom: 12px; }
         .mxC-p p { font-size: 15px; line-height: 1.55; max-width: 31ch; }
       }
-      /* the section title clears the sticky bar when the section starts */
-      #caps { padding-top: 96px !important; padding-bottom: 56px !important; }
+      /* the six skills read as free typography beside the portrait, or as a design layer over it */
+      #caps { padding-top: 72px !important; padding-bottom: 56px !important; }
+      #caps .caps-wrap { display: block !important; }
+      /* the post strip starts at the first post, level with the case title: centred overflow
+         eats the left side and leaves it unreachable. The right side keeps its bleed. */
+      html body #work .case-samples { justify-content: flex-start !important;
+        scrollbar-width: none !important; -ms-overflow-style: none !important; }
+      html body #work .case-samples::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+      /* C: the section's old portrait card leaves the page. The DOM removal in the script is the real fix;
+         this rule keeps it gone if the app ever paints it again. */
+      html.mx-c #caps .caps-wrap,
       html.mx-c #caps .caps-grid,
       html.mx-c #caps .caps-cta,
       html.mx-c #caps .caps-cta-arrow { display: none !important; }
+      .mxA { display: grid; grid-template-columns: minmax(0,1fr) clamp(300px, 33vw, 420px);
+        gap: clamp(40px, 5vw, 72px); align-items: start; }
+      .mxA .mx-sk-list { display: flex; flex-direction: column; }
+      .mxA .cap { position: relative; padding: 0 0 30px 0; margin-bottom: 30px; }
+      .mxA .cap:last-child { margin-bottom: 0; padding-bottom: 0; }
+      .mxA .cap:nth-child(even) { margin-left: clamp(24px, 4vw, 64px); }
+      .mxA .cap-n { display: inline-block; font-size: 12px; letter-spacing: .24em; color: #c9773f; margin-bottom: 8px; }
+      .mxA .cap h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(24px, 2.6vw, 34px);
+        line-height: 1.12; margin: 0 0 10px; color: #f7f4ef; letter-spacing: -.01em; }
+      .mxA .cap p { font-size: 15px; line-height: 1.62; color: #9c948b; max-width: 44ch; margin: 0; text-wrap: pretty; }
+      .mxA .cap:before { content: ""; position: absolute; left: -34px; top: 20px; width: 22px; height: 1px; background: #c9773f; }
+      .mxA .cap:after { content: ""; position: absolute; left: -16px; top: 16.5px; width: 6px; height: 6px;
+        border-top: 1.5px solid #c9773f; border-right: 1.5px solid #c9773f; transform: rotate(45deg); }
+      .mxA .mx-sk-mid img { width: 100%; height: auto; display: block; }
+
+      .mxB { display: flex; align-items: flex-start; gap: clamp(28px, 3.4vw, 56px); }
+      .mxB .mx-sk-mid { order: 1; flex: 0 0 42%; margin-left: calc(-1 * 6vw); }
+      .mxB .mx-sk-mid img { width: 100%; height: clamp(420px, 44vw, 540px); object-fit: cover;
+        object-position: 50% 30%; display: block; }
+      .mxB .mx-sk-list { order: 2; flex: 1 1 auto; min-width: 0; display: grid;
+        grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 2.4vw, 36px); row-gap: 34px; align-content: start; }
+      .mxB .cap { min-width: 0; }
+      .mxB .cap { position: relative; opacity: 0; transform: translateY(12px);
+        transition: opacity .5s ease, transform .5s ease; }
+      .mxB .cap.in { opacity: 1; transform: none; }
+      .mxB .cap:nth-child(even) { margin-top: 54px; }
+      .mxB .cap-n { display: block; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 3.4vw, 44px);
+        line-height: .9; color: #c9773f; margin-bottom: 12px; letter-spacing: -.02em; }
+      .mxB .cap h3 { font-size: 19px; margin: 0 0 6px; color: #f7f4ef; }
+      .mxB .cap p { font-size: 14px; line-height: 1.55; color: #9c948b; margin: 0; text-wrap: pretty; }
+      @media (max-width: 860px) {
+        #caps { padding-top: 56px !important; padding-bottom: 36px !important; }
+        .mxA { display: flex !important; flex-direction: column; gap: 0; }
+        .mxA .mx-sk-mid { order: 1; }
+        .mxA .mx-sk-list { order: 2; margin-top: 30px; }
+        .mxA .cap { padding: 0 0 24px 30px; margin: 0 0 24px 0; }
+        .mxA .cap:nth-child(even) { margin-left: 0; }
+        .mxA .cap:before { left: 0; top: 22px; width: 16px; }
+        .mxA .cap:after { left: 15px; top: 18.5px; }
+        .mxA .cap h3 { font-size: 26px; }
+        .mxA .cap p { font-size: 14.6px; }
+        .mxB { display: flex !important; flex-direction: column; gap: 0; }
+        .mxB .mx-sk-mid { margin: 0 calc(-1 * 6vw); position: relative; }
+        .mxB .mx-sk-mid img { width: 100%; height: auto; }
+        .mxB .mx-sk-mid:after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+          background: linear-gradient(180deg, rgba(20,17,15,0), rgba(20,17,15,.9) 46%, rgba(20,17,15,1) 78%); pointer-events: none; }
+        .mxB .mx-sk-list { margin-top: -64px; position: relative; z-index: 2;
+          display: flex !important; flex-direction: column; gap: 26px; }
+        .mxB .cap:nth-child(even) { margin-top: 0; }
+        .mxB .cap-n { font-size: 32px; margin-bottom: 6px; }
+        .mxB .cap h3 { font-size: 20px; }
+        .mxB .cap p { font-size: 14.4px; }
+      }
+      /* the closing lines of a case's result read as connected blocks, not as plain lines */
+      .mx-flow { display: flex; flex-direction: column; margin: 16px 0 0;
+        --mx-accent: var(--accent, #b23a1e); --mx-num: #14110f;
+        --mx-bd: rgba(20,17,15,.10); --mx-bg: rgba(20,17,15,.035); --mx-line: rgba(178,58,30,.7); }
+      .cm-dark .mx-flow { --mx-accent: #e2683f; --mx-num: #ffffff;
+        --mx-bd: rgba(255,255,255,.17); --mx-bg: rgba(255,255,255,.055); --mx-line: rgba(226,104,63,.75); }
+      .mx-fb { position: relative; margin: 0; padding: 12px 14px; border: 1px solid var(--mx-bd);
+        border-radius: 12px; background: var(--mx-bg); font-size: 15px; line-height: 1.55; }
+      .mx-fb + .mx-fb { margin-top: 32px; }
+      .mx-fb + .mx-fb:before { content: ""; position: absolute; left: 19px; top: -32px; height: 32px; width: 2px;
+        background: linear-gradient(180deg, rgba(178,58,30,.22), var(--mx-line)); }
+      .cm-dark .mx-fb + .mx-fb:before { background: linear-gradient(180deg, rgba(226,104,63,.28), var(--mx-line)); }
+      .mx-fb + .mx-fb:after { content: ""; position: absolute; left: 15px; top: -9px; width: 8px; height: 8px;
+        border-right: 2px solid var(--mx-accent); border-bottom: 2px solid var(--mx-accent); transform: rotate(45deg); }
+      .mx-fb-k { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .18em;
+        text-transform: uppercase; color: var(--mx-accent); margin-bottom: 6px; }
+      .mx-fb-v { display: block; }
+      .mx-num { font-weight: 700; color: var(--mx-num); font-variant-numeric: tabular-nums;
+        font-size: 1.06em; letter-spacing: -.01em; }
+      .mx-hide { display: none !important; }
+      /* the education site's own card rules, with the same declarations, so the computed values match */
+      #work .case.case {
+        position: relative !important; top: 0 !important;
+        height: calc(220 * var(--vh)) !important; min-height: 0 !important;
+        padding: 0 !important; border-top: 0 !important;
+        background: var(--paper) !important; color: var(--ink) !important;
+        z-index: 2 !important;
+      }
+      #work .case .case-pin.case-pin {
+        position: sticky !important; top: 76px !important;
+        height: auto !important; max-height: none !important;
+        min-height: calc(100svh - 116px) !important;
+        display: flex !important; align-items: center !important;
+        overflow: hidden !important;
+        padding: calc(12 * var(--vh)) clamp(30px, 4.4vw, 86px) !important;
+        background: #f7f4ef !important;
+        border-radius: 14px !important;
+      }
+      #work .case .case-inner.case-inner {
+        position: relative !important; width: 100% !important; z-index: 2 !important;
+        clip-path: none !important;
+        transform: translate3d(0,calc((1 - var(--p,0)) * 70px),0) scale(calc(.97 + var(--p,0) * .03)) !important;
+        transform-origin: 0 50% !important;
+        opacity: 1 !important;
+      }
+      @media (max-width: 900px) {
+        #work .case.case { height: calc(155 * var(--vh)) !important; }
+        #work .case .case-pin.case-pin {
+          padding: calc(8 * var(--vh)) clamp(30px, 4.4vw, 86px) calc(3 * var(--vh)) !important;
+        }
+      }
     </style>
-    <script type="module" crossorigin src="/assets/4-2-3-index-edu11-preview.js?v=20261222e"></script> <script defer src="/assets/4-results-visuals.js?v=20261217y"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DmGBj3sZ-preview.css?v=20261222b">
-  <style>.cm-panel .rb-gal,.cm-content .rb-gal{display:none!important}</style>
-</head>
+    <script type="module" crossorigin src="./assets/index-BP9BdmCc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DmGBj3sZ.css">
+  </head>
   <body>
     <div id="root"></div>
     <script>
@@ -127,128 +205,412 @@
         });
       })();
     </script>
-    <script defer src="/motion.js?v=20261217y"></script>
-  <script>
-(function(){
-  function openFromLink(){
-    var m=/[?&]case=(\d+)/.exec(location.search);
-    if(!m) return;
-    var n=parseInt(m[1],10); if(!(n>0)) return;
-    var tries=0;
-    (function wait(){
-      var btns=document.querySelectorAll('.cm-btn');
-      if(btns.length>=n && btns[n-1]){ var card=document.querySelectorAll('.case')[n-1]; if(card) card.scrollIntoView({block:'start'}); btns[n-1].click(); return; }
-      if(tries++<80) setTimeout(wait,100);
-    })();
-  }
-  if(document.readyState==='complete') setTimeout(openFromLink,400);
-  else window.addEventListener('load',function(){setTimeout(openFromLink,400);});
-})();
-</script>
-<script defer src="/preview-aljamea/assets/9-work-hero-preview.js?v=qE"></script>
-<script>
-/* header lockup: the badge sits on the left of the bar and stays there with the scroll */
-(function () {
-  var SRC = '/assets/mustafa-portrait-orange.jpg?v=e2';
-  function build() {
-    var bar = document.querySelector('.topbar');
-    if (!bar) return false;
-    if (bar.querySelector('.mx-hb')) return true;
-    var a = document.createElement('a');
-    a.className = 'mx-hb'; a.href = '#top'; a.setAttribute('aria-label', 'Mustafa Mahmoud');
-    var im = document.createElement('img');
-    im.src = SRC; im.alt = ''; im.setAttribute('aria-hidden', 'true');
-    a.appendChild(im);
-    bar.insertBefore(a, bar.firstChild);
-    return true;
-  }
-  var t = setInterval(function () { if (build()) clearInterval(t); }, 200);
-  setTimeout(function () { clearInterval(t); }, 12000);
-  try {
-    var mo = new MutationObserver(function () { build(); });
-    mo.observe(document.body, { childList: true, subtree: true });
-    setTimeout(function () { mo.disconnect(); }, 12000);
-  } catch (e) {}
-})();
-</script>
-<script>
-/* C: scroll-driven. The portrait stays; one skill at a time fades through as the page scrolls.
-   The six skills are read from the page itself, so the copy is never rewritten. */
-(function () {
-  var IMG = '/assets/portrait-cut.png?v=e2';
-  function build() {
-    var sec = document.querySelector('#caps');
-    if (!sec) return false;
-    if (sec.querySelector('.mxC-scroll')) return true;
-    var grid = sec.querySelector('.caps-grid');
-    if (!grid) return false;
-    var caps = [].slice.call(grid.children).filter(function (n) { return n.classList && n.classList.contains('cap'); });
-    if (caps.length !== 6) return false;
-    var data = caps.map(function (c) {
-      var n = c.querySelector('.cap-n'), h = c.querySelector('h3'), p = c.querySelector('p');
-      return { n: n ? n.textContent.trim() : '', t: h ? h.textContent.trim() : '', p: p ? p.textContent.trim() : '' };
-    });
-    var scroller = document.createElement('div'); scroller.className = 'mxC-scroll';
-    var stage = document.createElement('div'); stage.className = 'mxC-stage';
-    var fig = document.createElement('div'); fig.className = 'mxC-fig';
-    var img = document.createElement('img'); img.className = 'mxC-img'; img.src = IMG; img.alt = ''; img.setAttribute('aria-hidden', 'true');
-    fig.appendChild(img);
-    var copy = document.createElement('div'); copy.className = 'mxC-copy';
-    stage.appendChild(fig); stage.appendChild(copy);
-    var panels = [];
-    data.forEach(function (d) {
-      var el = document.createElement('div'); el.className = 'mxC-p';
-      var n = document.createElement('span'); n.className = 'n'; n.textContent = d.n;
-      var h = document.createElement('h3'); h.textContent = d.t;
-      var p = document.createElement('p'); p.textContent = d.p;
-      el.appendChild(n); el.appendChild(h); el.appendChild(p);
-      copy.appendChild(el); panels.push(el);
-    });
-    scroller.appendChild(stage);
-    document.documentElement.classList.add('mx-c');
-    grid.style.display = 'none';
-    sec.appendChild(scroller);
-    function dropOld() {
-      var s = document.querySelector('#caps'); if (!s) return;
-      [].slice.call(s.querySelectorAll('.caps-grid, .caps-cta, .caps-cta-arrow')).forEach(function (n) {
-        if (n.parentNode) { try { n.parentNode.removeChild(n); } catch (e) {} }
-      });
-    }
-    dropOld();
-    [250, 600, 1100, 1800, 2600, 3600, 5000].forEach(function (ms) { setTimeout(dropOld, ms); });
-    try {
-      var mo = new MutationObserver(function () { dropOld(); });
-      mo.observe(document.querySelector('#caps'), { childList: true, subtree: true });
-      setTimeout(function () { mo.disconnect(); }, 9000);
-    } catch (e) {}
-    var ticking = false;
-    function paint() {
-      ticking = false;
-      var vh = window.innerHeight;
-      var r = scroller.getBoundingClientRect();
-      var span = scroller.offsetHeight - vh;
-      if (span < 1) return;
-      var p = (-r.top) / span * (panels.length - 1);
-      p = Math.max(0, Math.min(panels.length - 1, p));
-      panels.forEach(function (el, i) {
-        var d = p - i;
-        var ad = Math.abs(d);
-        var a = (0.56 - ad) / 0.26;
-        a = a < 0 ? 0 : (a > 1 ? 1 : a);
-        a = a * a * (3 - 2 * a);
-        el.style.opacity = a.toFixed(3);
-        el.style.setProperty('--sh', (d * 14).toFixed(1) + 'px');
-      });
-    }
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', paint);
-    paint();
-    return true;
-  }
-  var t = setInterval(function () { if (build()) clearInterval(t); }, 200);
-  setTimeout(function () { clearInterval(t); }, 12000);
-})();
-</script>
-</body>
+    <script defer src="./motion.js"></script>
+    <script defer src="./assets/9-work-hero-main.js?v=n100"></script>
+    <script>
+      /* the site's own script writes a per-frame transform on the card body; the education site keeps it
+         still, so the card body's own style is cleared and the CSS value stays the only one */
+      (function () {
+        function strip(el) {
+          if (el.style.transform) el.style.removeProperty('transform');
+          if (el.style.opacity) el.style.removeProperty('opacity');
+        }
+        function arm() {
+          var bodies = [].slice.call(document.querySelectorAll('#work .case .case-inner'));
+          if (!bodies.length) return false;
+          bodies.forEach(function (el) {
+            if (el.__mxGuard) { strip(el); return; }
+            el.__mxGuard = new MutationObserver(function () { strip(el); });
+            el.__mxGuard.observe(el, { attributes: true, attributeFilter: ['style'] });
+            strip(el);
+          });
+          return true;
+        }
+        if (!arm()) { var t = setInterval(function () { if (arm()) clearInterval(t); }, 200); }
+        window.addEventListener('scroll', function () {
+          [].slice.call(document.querySelectorAll('#work .case .case-inner')).forEach(strip);
+        }, { passive: true });
+      })();
+    </script>
+    <script>
+      /* p = how far the card has scrolled past the top, over the distance it can travel.
+         Read from the live scroll every frame, so a jump lands correct on the next frame. */
+      (function () {
+        var cards = [], tick = 0;
+        function collect() { cards = [].slice.call(document.querySelectorAll('#work .case')); }
+        function paint() {
+          tick = 0;
+          if (!cards.length) collect();
+          var vh = window.innerHeight || 800;
+          for (var i = 0; i < cards.length; i++) {
+            var c = cards[i];
+            var span = c.offsetHeight - vh;
+            var p = span > 0 ? -c.getBoundingClientRect().top / span : 1;
+            p = p < 0 ? 0 : (p > 1 ? 1 : p);
+            c.style.setProperty('--p', p.toFixed(3));
+          }
+        }
+        function kick() { if (!tick) tick = requestAnimationFrame(paint); }
+        window.addEventListener('scroll', kick, { passive: true });
+        window.addEventListener('resize', function () { collect(); kick(); }, { passive: true });
+        window.addEventListener('load', function () { collect(); kick(); });
+        document.addEventListener('scrollend', kick);
+        setInterval(kick, 150);
+        var t = setInterval(function () {
+          if (document.querySelector('#work .case')) { collect(); clearInterval(t); kick(); }
+        }, 200);
+      })();
+    </script>
+    <script>
+      /* the closing lines of every case's result become connected blocks: same words, same order */
+      (function () {
+        var MAP = [
+          { t: /^We gave six projects,/, segs: ['We gave six projects,', 'Sports City, Crowne Plaza, Batumi Resort, Capital Tower, Diamond and Retaj Village,', 'one clear story each.'] },
+          { t: /^We built ELIDEX/, segs: ['We built ELIDEX\u2019s verbal direction', 'and carried it into live posts, design, editing and media buying.'] },
+          { t: /^We turned customer pain points/, segs: ['We turned customer pain points, emotional triggers, seasonal needs and product use cases', 'into live posts for the brand.'] }
+        ];
+        function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        function nums(s) {
+          return esc(s).replace(/\d[\d,]*(?:\.\d+)?(?:K|M|B)?%?\+?/g, function (m) { return '<b class="mx-num">' + m + '</b>'; });
+        }
+        function split(txt) {
+          var k;
+          for (k = 0; k < MAP.length; k++) { if (MAP[k].t.test(txt) && MAP[k].segs.join(' ') === txt) return MAP[k].segs.slice(); }
+          var out = [];
+          txt.split(/(?<=\.)\s+(?=[A-Z\u2018\u201c"'(])/).forEach(function (s) {
+            if (out.length && (s.length < 25 || out[out.length - 1].length < 25)) out[out.length - 1] += ' ' + s;
+            else out.push(s);
+          });
+          var res = [];
+          out.forEach(function (s) {
+            var m = s.match(/^(.*?),\s+(with|so|and|which|where|plus|while|then|but)\s+/);
+            if (m && m[1].length >= 25 && s.length - m[1].length >= 25) { res.push(m[1] + ','); res.push(s.slice(m[1].length + 2)); }
+            else res.push(s);
+          });
+          return res;
+        }
+        function build(ov) {
+          try {
+            var old = ov.querySelector('.mx-flow');
+            if (old && old.parentNode) old.parentNode.removeChild(old);
+            var cols = ov.querySelectorAll('.cm-content .case-body > .col');
+            var res = cols[cols.length - 1];
+            if (!res) return;
+            var ps = [].slice.call(res.querySelectorAll(':scope > p'));
+            ps.forEach(function (p) { p.classList.remove('mx-hide'); });
+            if (!ps.length) return;
+            var flow = document.createElement('div');
+            flow.className = 'mx-flow';
+            ps.forEach(function (p) {
+              split(p.textContent).forEach(function (seg) {
+                var b = document.createElement('div');
+                b.className = 'mx-fb';
+                var m = seg.match(/^([^:]{2,48}):\s/);
+                if (m) {
+                  var i = m[1].length + 1;
+                  b.innerHTML = '<span class="mx-fb-k">' + esc(seg.slice(0, i)) + '</span><span class="mx-fb-v">' + nums(seg.slice(i)) + '</span>';
+                } else {
+                  b.innerHTML = '<span class="mx-fb-v">' + nums(seg) + '</span>';
+                }
+                flow.appendChild(b);
+              });
+              p.classList.add('mx-hide');
+            });
+            res.appendChild(flow);
+          } catch (e) {
+            [].slice.call(ov.querySelectorAll('.mx-hide')).forEach(function (p) { p.classList.remove('mx-hide'); });
+          }
+        }
+        function top() {
+          var all = [].slice.call(document.querySelectorAll('.cm-overlay'));
+          return all.length ? all[all.length - 1] : null;
+        }
+        function queue() {
+          setTimeout(function () { var ov = top(); if (ov) build(ov); }, 500);
+          setTimeout(function () { var ov = top(); if (ov) build(ov); }, 1500);
+        }
+        document.addEventListener('click', function (e) {
+          var el = e.target;
+          while (el && el !== document) { if (el.classList && el.classList.contains('cm-btn')) { queue(); return; } el = el.parentNode; }
+        }, true);
+        new MutationObserver(function (muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var added = muts[i].addedNodes;
+            for (var j = 0; j < added.length; j++) {
+              var n = added[j];
+              if (n.nodeType === 1 && (n.classList && n.classList.contains('cm-overlay') || (n.querySelector && n.querySelector('.cm-overlay')))) { queue(); return; }
+            }
+          }
+        }).observe(document.documentElement, { childList: true, subtree: true });
+      })();
+    </script>
+    <script>
+      /* the skills: same six lines, laid out as type beside the portrait (A) or over it (B) */
+      (function () {
+        var IMG = '/assets/mustafa-portrait-table.jpg';
+        var RAW = (new URLSearchParams(location.search).get('skills') || 'c').toLowerCase();
+        var V = RAW === 'b' ? 'B' : (RAW === 'a' ? 'A' : 'C');
+        function build() {
+          var wrap = document.querySelector('#caps .caps-wrap');
+          if (!wrap) return;
+          if (V === 'C') return;
+          if (wrap.querySelector('.mx-sk-list')) return;
+          var grid = wrap.querySelector('.caps-grid');
+          var cta = wrap.querySelector('.caps-cta');
+          if (!grid || !cta) return;
+          var caps = [].slice.call(grid.children).filter(function (n) { return n.classList && n.classList.contains('cap'); });
+          if (caps.length !== 6) return;
+          var list = document.createElement('div'); list.className = 'mx-sk-list';
+          caps.forEach(function (c) { list.appendChild(c); });
+          var mid = document.createElement('div'); mid.className = 'mx-sk-mid';
+          mid.appendChild(cta);
+          var box = document.createElement('div');
+          box.className = 'mx-sk ' + (V === 'B' ? 'mxB' : 'mxA');
+          box.appendChild(list); box.appendChild(mid);
+          grid.parentNode.removeChild(grid);
+          wrap.appendChild(box);
+          var img = cta.querySelector('img');
+          if (img) { img.src = IMG; img.removeAttribute('srcset'); }
+          if (V === 'B' && 'IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (es) {
+              es.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                var i = caps.indexOf(e.target);
+                e.target.style.transitionDelay = (i % 2 === 0 ? i : i - 1) * 60 + 'ms';
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              });
+            }, { threshold: 0.15 });
+            caps.forEach(function (c) { io.observe(c); });
+          }
+        }
+        function pad() {
+          var sec = document.querySelector('#caps');
+          if (!sec) return;
+          var m = window.innerWidth <= 860;
+          sec.style.setProperty('padding-top', m ? '56px' : '72px', 'important');
+          sec.style.setProperty('padding-bottom', m ? '36px' : '56px', 'important');
+        }
+        build(); pad();
+        window.addEventListener('resize', pad, { passive: true });
+        window.addEventListener('load', function () { build(); pad(); });
+        var t = setInterval(function () { build(); pad(); }, 400);
+        setTimeout(function () { clearInterval(t); }, 12000);
+      })();
+    </script>
+    <script>
+      /* the zoom arrow on the portrait is gone, not just hidden */
+      (function () {
+        function kill() {
+          [].slice.call(document.querySelectorAll('#caps .caps-cta-arrow')).forEach(function (el) {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          });
+        }
+        kill();
+        window.addEventListener('load', kill);
+        var t = setInterval(kill, 300);
+        setTimeout(function () { clearInterval(t); kill(); }, 10000);
+      })();
+    </script>
+    <script>
+      /* keep the settled portrait on the mark's line: same centre at every width */
+      (function () {
+        function fix() {
+          var fig = document.querySelector('#name .name-orange');
+          var h1 = document.querySelector('#lk2 h1');
+          if (!fig || !h1) return;
+          var busy = false;
+          function phone() { return window.innerWidth <= 860 && window.pageYOffset > 6; }
+          function align() {
+            if (busy) return;
+            var h = h1.getBoundingClientRect();
+            var f = fig.getBoundingClientRect();
+            if (f.height > 60) return; /* still flying in */
+            var target = (h.top + h.height / 2) - f.height / 2;
+            /* the circle never rides above the header line: its top stays half the settled circle down */
+            var minTop = (h.top + h.height / 2) - 21;
+            if (phone() && target < minTop) target = minTop;
+            if (Math.abs((parseFloat(fig.style.top) || 0) - target) < 0.4) return;
+            busy = true;
+            fig.style.setProperty('top', target.toFixed(1) + 'px', 'important');
+            busy = false;
+          }
+          new MutationObserver(align).observe(fig, { attributes: true, attributeFilter: ['style'] });
+          setInterval(align, 250);
+          align();
+          /* the header line clears the browser's top bar, and the notch when the browser reports one */
+          var pad = function () {
+            var sat = 0;
+            try {
+              var probe = document.createElement('i');
+              probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
+              document.body.appendChild(probe);
+              sat = Math.round(probe.getBoundingClientRect().height) || 0;
+              probe.parentNode.removeChild(probe);
+            } catch (e) {}
+            document.documentElement.style.setProperty('--mx-head-pad', (14 + sat) + 'px');
+          };
+          pad();
+          window.addEventListener('resize', pad, { passive: true });
+          var keepInside = function () {
+            if (window.innerWidth > 860 || window.pageYOffset <= 6) return;
+            var f = fig.getBoundingClientRect();
+            if (f.height > 95) return;
+            var hh = h1.getBoundingClientRect();
+            var min = (hh.top + hh.height / 2) - 21;
+            if (f.top < min - 0.5) fig.style.setProperty('top', min.toFixed(1) + 'px', 'important');
+          };
+          window.addEventListener('scroll', keepInside, { passive: true });
+          setInterval(keepInside, 100);
+          var caps = function () {
+            document.documentElement.classList.toggle('mx-scrolled', window.pageYOffset > 6);
+          };
+          window.addEventListener('scroll', caps, { passive: true });
+          caps();
+        }
+        var t = setInterval(function () {
+          if (document.querySelector('#name .name-orange') && document.querySelector('#lk2 h1')) { clearInterval(t); fix(); }
+        }, 200);
+      })();
+    </script>
+    <script>
+      /* preview only: case 06 (Super Car Care) carries Mustafa's new copy — the result and the lesson only.
+         Everything else in that case stays as it is. */
+      (function () {
+        var RESULT = 'The work went beyond creating engaging posts. Through more relevant offers and customer-focused communication, we helped drive a significant increase in sales. At the same time, we built a stronger social media presence for the brand and developed a valuable collection of digital assets that gave Super Car Care a more consistent and recognizable identity online.';
+        var LESSON = [
+          "Premium positioning isn't built by repeatedly calling a service premium.",
+          "It's built by showing customers the difference that quality makes \u2014 through the details they experience, the problems they face, and the care their cars receive."
+        ];
+        function patch() {
+          var ovs = [].slice.call(document.querySelectorAll('.cm-overlay'));
+          if (!ovs.length) return;
+          var ov = ovs[ovs.length - 1];
+          var name = ov.querySelector('.cm-name');
+          if (!name || name.textContent.replace(/\s+/g, ' ').trim() !== 'Super Car Care') return;
+          if (ov.__sccDone) return;
+          var cols = ov.querySelectorAll('.cm-content .case-body > .col');
+          var res = cols[cols.length - 1];
+          if (res) {
+            var ps = [].slice.call(res.querySelectorAll(':scope > p'));
+            if (ps.length) {
+              ps[0].textContent = RESULT;
+              for (var i = 1; i < ps.length; i++) { if (ps[i].parentNode) ps[i].parentNode.removeChild(ps[i]); }
+            }
+          }
+          var les = ov.querySelector('.case-lesson');
+          if (les) {
+            var lp = [].slice.call(les.querySelectorAll('p')).slice(1);
+            lp.forEach(function (p, idx) {
+              if (idx < LESSON.length) { p.textContent = LESSON[idx]; p.style.opacity = '1'; }
+              else if (p.parentNode) { p.parentNode.removeChild(p); }
+            });
+          }
+          ov.__sccDone = true;
+        }
+        function arm() { setTimeout(patch, 700); setTimeout(patch, 1400); setTimeout(patch, 2200); }
+        document.addEventListener('click', function (e) {
+          var el = e.target;
+          while (el && el !== document) {
+            if (el.classList && el.classList.contains('cm-btn')) { arm(); return; }
+            el = el.parentNode;
+          }
+        }, true);
+      })();
+    </script>
+    <script>
+      /* C: scroll-driven. The portrait stays; one skill at a time fades through as the page scrolls. */
+      (function () {
+        var IMG = '/assets/portrait-cut.png?v=n143';
+        /* the six skills: one source, so a new version of the copy is a one-place swap */
+        var SKILLS = [
+          { n: '01', t: 'Strategy', p: "Before creating content, I need to know where the business is going, who it's trying to reach, and what's standing in the way. That's where I build the content strategy." },
+          { n: '02', t: 'Copywriting', p: "I turn briefs, ideas, and product features into words people can understand, connect with, and act on — whether it's a brand story, a social post, or a sales message." },
+          { n: '03', t: 'Storytelling', p: "Every brand has something worth telling. I find the angle that makes people care, then shape it into a story they want to follow." },
+          { n: '04', t: 'Verbal Identity', p: "I define how a brand speaks — its tone, language, and personality — so it sounds like the same brand across every touchpoint." },
+          { n: '05', t: 'Creative Direction', p: "I take an idea beyond the words, shaping how it should look, feel, and come to life through visuals and content formats." },
+          { n: '06', t: 'Content Leadership', p: "I can take ownership of the bigger picture: bringing people together, setting the direction, managing the workflow, and making sure the work gets done right." }
+        ];
+        function build() {
+          var sec = document.querySelector('#caps');
+          if (!sec) return false;
+          if (sec.querySelector('.mxC-scroll')) return true;
+          var wrap = sec.querySelector('.caps-wrap');
+          if (!wrap) return false;
+          var grid = wrap.querySelector('.caps-grid');
+          if (!grid) return false;
+          var caps = [].slice.call(grid.children).filter(function (n) { return n.classList && n.classList.contains('cap'); });
+          if (caps.length !== 6) return false;
+          var data = SKILLS;
+          var scroller = document.createElement('div'); scroller.className = 'mxC-scroll';
+          var stage = document.createElement('div'); stage.className = 'mxC-stage';
+          var fig = document.createElement('div'); fig.className = 'mxC-fig';
+          var img = document.createElement('img'); img.className = 'mxC-img'; img.src = IMG; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+          fig.appendChild(img);
+          var copy = document.createElement('div'); copy.className = 'mxC-copy';
+          stage.appendChild(fig); stage.appendChild(copy);
+          var panels = [];
+          data.forEach(function (d) {
+            var el = document.createElement('div'); el.className = 'mxC-p';
+            var n = document.createElement('span'); n.className = 'n'; n.textContent = d.n;
+            var h = document.createElement('h3'); h.textContent = d.t;
+            var p = document.createElement('p'); p.textContent = d.p;
+            el.appendChild(n); el.appendChild(h); el.appendChild(p);
+            copy.appendChild(el); panels.push(el);
+          });
+          scroller.appendChild(stage);
+          document.documentElement.classList.add('mx-c');
+          grid.style.display = 'none';
+          var cta = wrap.querySelector('.caps-cta'); if (cta) cta.style.display = 'none';
+          sec.appendChild(scroller);
+          /* the old portrait card is removed from the page, not hidden: the cut portrait is the only image */
+          function dropOld() {
+            var s = document.querySelector('#caps'); if (!s) return;
+            [].slice.call(s.querySelectorAll('.caps-grid, .caps-cta, .caps-cta-arrow')).forEach(function (n) {
+              if (n.parentNode) { try { n.parentNode.removeChild(n); } catch (e) {} }
+            });
+            var w = s.querySelector('.caps-wrap');
+            if (w && !w.children.length && w.parentNode) { try { w.parentNode.removeChild(w); } catch (e) {} }
+          }
+          var RAWQ = (new URLSearchParams(location.search).get('skills') || 'c').toLowerCase();
+          if (RAWQ !== 'a' && RAWQ !== 'b') {
+            dropOld();
+            [250, 600, 1100, 1800, 2600, 3600, 5000].forEach(function (ms) { setTimeout(dropOld, ms); });
+            try {
+              var mo = new MutationObserver(function () { dropOld(); });
+              mo.observe(document.querySelector('#caps'), { childList: true, subtree: true });
+              setTimeout(function () { mo.disconnect(); }, 9000);
+            } catch (e) {}
+          }
+          var ticking = false;
+          function paint() {
+            ticking = false;
+            var vh = window.innerHeight;
+            var r = scroller.getBoundingClientRect();
+            var span = scroller.offsetHeight - vh;
+            if (span < 1) return;
+            var p = (-r.top) / span * (panels.length - 1);
+            p = Math.max(0, Math.min(panels.length - 1, p));
+            panels.forEach(function (el, i) {
+              var d = p - i;
+              var ad = Math.abs(d);
+              /* one skill at a time: fully read, then fade out before the next fades in */
+              var a = (0.56 - ad) / 0.26;
+              a = a < 0 ? 0 : (a > 1 ? 1 : a);
+              a = a * a * (3 - 2 * a);
+              el.style.opacity = a.toFixed(3);
+              el.style.setProperty('--sh', (d * 14).toFixed(1) + 'px');
+            });
+          }
+          function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', paint);
+          paint();
+          return true;
+        }
+        var t = setInterval(function () { if (build()) clearInterval(t); }, 200);
+        setTimeout(function () { clearInterval(t); }, 8000);
+      })();
+    </script>
+  </body>
 </html>
