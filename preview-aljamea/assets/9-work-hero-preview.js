@@ -335,3 +335,132 @@
   doc.addEventListener('DOMContentLoaded', tick);
   setTimeout(tick, 50); setTimeout(tick, 400); setTimeout(tick, 1200); setTimeout(tick, 2500);
 })();
+
+/* ============================================================================
+   preview-only pass (23 Dec): the opening statement block
+   1. typography: Fraunces for the spoken lines, the site sans for the small
+      captions, one editorial scale instead of the old Georgia 40/30/20 mix
+   2. motion: every sentence rises out of its own mask on scroll, one after the
+      other, and the closing line lands last (no autoplay)
+   3. the drifting photo strip inside a case story is removed
+   Nothing here touches copy, order, the header, the circle or the cards.
+   ============================================================================ */
+(function () {
+  var CSS = [
+    /* ---- 1. the type ---- */
+    '#top .oline,#top .open-lede{font-family:"Fraunces",Georgia,"Times New Roman",serif!important;font-optical-sizing:auto!important;font-variation-settings:"SOFT" 18,"WONK" 0!important;font-weight:400!important;-webkit-font-smoothing:antialiased!important}',
+    '#top .oline.o1{font-size:clamp(27px,2.5vw,36px)!important;line-height:1.07!important;letter-spacing:-.022em!important;text-wrap:balance!important;margin:0 0 clamp(18px,1.7vw,26px)!important}',
+    '#top .oline.o2{font-size:clamp(18px,1.55vw,23px)!important;line-height:1.3!important;letter-spacing:-.004em!important;font-style:italic!important;color:var(--accent)!important;text-wrap:pretty!important;margin:0!important}',
+    '#top .oline.o3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:11px!important;font-weight:600!important;letter-spacing:.26em!important;text-transform:uppercase!important;line-height:1.5!important;color:#6b5b57!important;margin:0 0 clamp(16px,1.5vw,24px)!important}',
+    '#top .oline.o4{font-size:clamp(19px,1.72vw,25px)!important;line-height:1.24!important;letter-spacing:-.012em!important;text-wrap:balance!important;margin:0!important}',
+    '#top .oline.o5{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:clamp(14px,1.08vw,15.6px)!important;font-weight:400!important;line-height:1.65!important;letter-spacing:0!important;color:#5c534d!important;text-wrap:balance!important;margin:clamp(20px,1.9vw,30px) 0 0!important}',
+    '#top .open-lede{font-size:clamp(17px,1.66vw,25px)!important;line-height:1.44!important;letter-spacing:-.014em!important;text-wrap:pretty!important;max-width:58ch!important;margin:clamp(32px,3.6vw,56px) auto 0!important;color:#14110f!important}',
+    /* ---- 2. the reveal: wide screens, one beat per line, driven by scroll ---- */
+    '@media (min-width:1001px){',
+    '  #top .oline,#top .open-lede{opacity:0!important;transform:translate3d(0,.42em,0)!important;clip-path:inset(-22% -12% 104% -12%)!important;transition:opacity .7s cubic-bezier(.25,.8,.3,1),transform 1.05s cubic-bezier(.19,.72,.24,1),clip-path 1.12s cubic-bezier(.3,.62,.24,1)!important;will-change:opacity,transform,clip-path}',
+    '  #top .oline.ab-on,#top .open-lede.ab-on{opacity:1!important;transform:none!important;clip-path:inset(-22% -12% -22% -12%)!important}',
+    '}',
+    /* ---- 2b. phones and tablets: the site shows one line at a time, so the same wipe rides that step ---- */
+    '@media (max-width:1000px){',
+    '  #top .oline.o1,#top .oline.o2,#top .oline.o4,#top .open-lede{font-family:"Fraunces",Georgia,"Times New Roman",serif!important;letter-spacing:-.012em!important}',
+    '  #top .oline.o1{line-height:1.09!important}',
+    '  #top .oline.o2{line-height:1.2!important;font-style:italic!important}',
+    '  #top .oline.o4{line-height:1.18!important}',
+    '  #top .oline.o3{letter-spacing:.12em!important}',
+    '  #top .oline,#top .open-lede{opacity:0!important;clip-path:inset(-6% -4% 104% -4%)!important;transition:opacity .5s ease-out,clip-path .95s cubic-bezier(.3,.62,.24,1)!important}',
+    '  #top .oline.seq-on,#top .open-lede.seq-on{opacity:1!important;clip-path:inset(-6% -4% -6% -4%)!important}',
+    '}',
+    /* ---- 3. no photo strip drifting in from the sides of a case story ---- */
+    '.cm-drift{display:none!important}',
+    '@media (prefers-reduced-motion:reduce){',
+    '  #top .oline,#top .open-lede{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}',
+    '}'
+  ].join('\n');
+
+  function inject() {
+    var old = document.getElementById('pv-statement-css');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var s = document.createElement('style');
+    s.id = 'pv-statement-css';
+    s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+  inject();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inject);
+  }
+
+  /* ---------- the scroll-linked beats (wide screens) ---------- */
+  var SEL = ['.o1', '.o3', '.o2', '.o4', '.o5'];
+  var TH = [0.04, 0.12, 0.26, 0.40, 0.56];
+  var els = null, ledeEl = null, ledeOn = false, best = 0, raf = 0;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function wide() { return (window.innerWidth || 1200) > 1000; }
+
+  function grab() {
+    var host = document.querySelector('#top .hero-sticky');
+    if (!host) return false;
+    var out = [];
+    for (var i = 0; i < SEL.length; i++) {
+      var el = host.querySelector(SEL[i]);
+      if (!el) return false;
+      out.push(el);
+    }
+    ledeEl = host.querySelector('.open-lede');
+    if (!ledeEl) return false;
+    els = out;
+    return true;
+  }
+  function paint() {
+    if (!els) return;
+    if (!wide()) {
+      for (var k = 0; k < els.length; k++) els[k].classList.remove('ab-on');
+      if (ledeEl) ledeEl.classList.remove('ab-on');
+      return;
+    }
+    for (var i = 0; i < els.length; i++) {
+      if (best >= TH[i] - 0.0001) els[i].classList.add('ab-on');
+      else els[i].classList.remove('ab-on');
+    }
+    if (ledeEl) {
+      if (!ledeOn && best >= 0.62) {
+        var r = ledeEl.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        if (r.top < vh * 0.98) ledeOn = true;
+      }
+      if (ledeOn) ledeEl.classList.add('ab-on');
+      else ledeEl.classList.remove('ab-on');
+    }
+  }
+  function measure() {
+    raf = 0;
+    if (!els || !els[0].isConnected) {
+      if (!grab()) return;
+      paint();
+    }
+    var top = document.querySelector('#top');
+    if (!top) return;
+    var vh = window.innerHeight || 800;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var docTop = top.getBoundingClientRect().top + y;
+    var start = docTop - vh * 0.34;
+    var span = Math.max(460, vh * 1.05);
+    var p = (y - start) / span;
+    p = p < 0 ? 0 : (p > 1 ? 1 : p);
+    if (p > best) best = p;
+    paint();
+  }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(measure); }
+  function boot() {
+    if (!grab()) { setTimeout(boot, 180); return; }
+    if (reduce) { best = 1; ledeOn = true; }
+    paint();
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    setTimeout(measure, 400);
+    setTimeout(measure, 1200);
+    setTimeout(measure, 2600);
+  }
+  boot();
+})();
