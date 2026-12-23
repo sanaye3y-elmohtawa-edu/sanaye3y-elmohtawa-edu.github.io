@@ -312,6 +312,11 @@
     var sec0 = doc.getElementById('rbIntro') || doc.body;
     sec0.appendChild(lk);
     lk.appendChild(w0);
+    /* port note: main centres the word inside its box together with the caption lines,
+       which live in the same box there. Here the captions stay in the stage, so the word
+       on its own sits lower and would cross them. The offset is taken back out. */
+    var d1 = w0.getBoundingClientRect().top - r0.top;
+    if (Math.abs(d1) > 1) w0.style.setProperty('margin-bottom', (2 * d1).toFixed(1) + 'px', 'important');
   }
   function cw() { return doc.documentElement.clientWidth || window.innerWidth; }
   function sm(t) { return t * t * (3 - 2 * t); }
