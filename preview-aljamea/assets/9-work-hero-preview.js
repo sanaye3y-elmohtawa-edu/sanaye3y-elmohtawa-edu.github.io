@@ -404,6 +404,22 @@
     '}',
     /* ---- 5. no photo strip drifting in from the sides of a case story ---- */
     '.cm-drift{display:none!important}',
+    /* ---- 6. the warm glow layer: no blur tiling seam, no parallax band ---- */
+    '#top.hero-wrap::before,.hero-wrap::before{filter:saturate(1.05)!important;transform:none!important;-webkit-backface-visibility:hidden;backface-visibility:hidden}',
+    /* ---- 7. phones: one clean column, explicit rows, nothing overlaps ---- */
+    '@media (max-width:1000px){',
+    '  #top .hero-sticky{position:relative!important;height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:1fr!important;grid-auto-rows:auto!important;align-content:start!important;row-gap:0!important;padding:clamp(22px,6vw,38px) clamp(18px,5vw,28px) clamp(28px,7vw,44px)!important}',
+    '  #top .open-side{display:contents!important}',
+    '  #top .oline,#top .open-lede{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;grid-column:1!important;text-align:left!important;opacity:1!important;clip-path:none!important;transform:none!important;max-width:none!important}',
+    '  #top .oline.o3{grid-row:1!important;margin:0 0 10px!important}',
+    '  #top .oline.o1{grid-row:2!important;font-size:clamp(34px,9.4vw,48px)!important;line-height:.98!important;margin:0!important}',
+    '  #top .oline.o2{grid-row:3!important;font-size:clamp(19px,5.2vw,26px)!important;line-height:1.14!important;margin:14px 0 0!important}',
+    '  #top .open-photo{grid-row:4!important;position:static!important;width:100%!important;height:30svh!important;min-height:190px!important;margin:18px 0 6px!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;opacity:1!important;aspect-ratio:auto!important}',
+    '  #top .open-photo img{height:100%!important;width:auto!important;max-width:100%!important;object-fit:contain!important;opacity:1!important;mix-blend-mode:normal!important;border-radius:0!important;-webkit-mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%)!important;mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%)!important}',
+    '  #top .oline.o4{grid-row:5!important;font-size:16px!important;line-height:1.55!important;margin:18px 0 0!important}',
+    '  #top .oline.o5{grid-row:6!important;font-size:13px!important;line-height:1.65!important;margin:10px 0 0!important}',
+    '  #top .open-lede{grid-row:7!important;font-size:clamp(22px,6vw,30px)!important;line-height:1.2!important;margin:22px 0 0!important}',
+    '}',
     '@media (prefers-reduced-motion:reduce){',
     '  #top .oline,#top .open-lede{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}',
     '}'
