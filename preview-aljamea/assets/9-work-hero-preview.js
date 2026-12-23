@@ -408,7 +408,7 @@
     '#top.hero-wrap::before,.hero-wrap::before{filter:saturate(1.05)!important;transform:none!important;-webkit-backface-visibility:hidden;backface-visibility:hidden}',
     /* ---- 7. phones: one clean column, explicit rows, nothing overlaps ---- */
     '@media (max-width:1000px){',
-    '  #top .hero-sticky{position:relative!important;height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:1fr!important;grid-auto-rows:auto!important;align-content:start!important;row-gap:0!important;padding:clamp(22px,6vw,38px) clamp(18px,5vw,28px) clamp(28px,7vw,44px)!important}',
+    '  #top .hero-sticky,#top .hero-wrap .hero-sticky{position:relative!important;height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;align-content:start!important;row-gap:0!important;padding:clamp(22px,6vw,38px) clamp(18px,5vw,28px) clamp(28px,7vw,44px)!important}',
     '  #top .open-side{display:contents!important}',
     '  #top .oline,#top .open-lede{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;grid-column:1!important;text-align:left!important;opacity:1!important;clip-path:none!important;transform:none!important;max-width:none!important}',
     '  #top .oline.o3{grid-row:1!important;margin:0 0 10px!important}',
