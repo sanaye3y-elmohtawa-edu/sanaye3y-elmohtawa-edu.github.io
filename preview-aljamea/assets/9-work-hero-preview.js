@@ -401,6 +401,10 @@
     S.c0 = S.mob ? 72 : 96;
     S.c1 = S.mob ? 34 : 36;
     S.cx0 = (S.vw - S.c0) / 2;
+    var maxX = S.vw - S.ow * S.sEnd - 8;
+    if (S.ex > maxX) S.ex = maxX;
+    if (S.ex < 8) S.ex = 8;
+    if (S.ey < 4) S.ey = 4;
     S.cy0 = S.sy0 + S.oh - S.c0 * 0.45;
     S.cx1 = Math.round(S.vw * 0.06);
     S.cy1 = (S.ey + (S.oh * S.sEnd) / 2) - S.c1 / 2;
@@ -416,12 +420,10 @@
     var E = sm(p);
     var Ec = sm(c01((p - 0.08) / 0.92));
     var h1 = S.h1, fig = S.fig;
-    /* port note: main reads the brand box once, because nothing on main moves it.
-       Here the topbar is laid out differently on first paint, so the dock target is
-       re-read every tick from the live brand box. Same formulas as measure(). */
-    var brr = S.brand.getBoundingClientRect();
-    S.ex = (brr.left + brr.width / 2) - (S.ow * S.sEnd) / 2;
-    S.ey = (brr.top + brr.height / 2) - (S.oh * S.sEnd) / 2 + (S.mob ? 18.5 : 4.5);
+    /* port note: main reads the brand box once, because nothing on main moves it. The same
+       is done here: re-reading it every tick let a transient header layout pull the landed
+       word off the header (it came out to the right of the screen on the narrow view).
+       The target is captured in measure() and clamped to the header area. */
     S.cy1 = (S.ey + (S.oh * S.sEnd) / 2) - S.c1 / 2;
     var sc = 1 + (S.sEnd - 1) * E;
     sp(h1, 'transform', 'translate3d(' + ((S.ex - S.sx) * E).toFixed(2) + 'px,' + ((S.ey - S.sy0) * E).toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')');
