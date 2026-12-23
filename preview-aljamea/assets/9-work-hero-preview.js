@@ -298,6 +298,16 @@
     w0.parentNode.insertBefore(sp0, w0);
     doc.body.appendChild(lk);
     lk.appendChild(w0);
+    /* port note: the education intro script fits the word to the screen with its own
+       scale, which main's tick overrides. Keep the site's own visual size by folding
+       that factor into the font-size before main measures it. */
+    w0.style.setProperty('transform', 'none', 'important');
+    var r1 = w0.getBoundingClientRect();
+    if (r0.width > 4 && r1.width > 4 && Math.abs(r1.width - r0.width) > 2) {
+      var fs0 = parseFloat(getComputedStyle(w0).fontSize) || 134;
+      w0.style.setProperty('font-size', (fs0 * (r0.width / r1.width)).toFixed(2) + 'px', 'important');
+      sp0.style.height = w0.getBoundingClientRect().height.toFixed(1) + 'px';
+    }
   }
   function cw() { return doc.documentElement.clientWidth || window.innerWidth; }
   function sm(t) { return t * t * (3 - 2 * t); }
