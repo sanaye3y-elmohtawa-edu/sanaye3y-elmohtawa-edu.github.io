@@ -441,6 +441,10 @@
        The ported word is therefore hidden the moment it has landed; the header wordmark
        is what stays. Nothing else about main's motion is changed. */
     sp(h1, 'visibility', E > 0.995 ? 'hidden' : 'visible');
+    /* port note: the ported word reaches the header wordmark a couple of pixels off and in a
+       different typeface, so for the last stretch the two would read as two marks. The word
+       dissolves into the header mark over the final part of the travel instead. */
+    sp(h1.parentNode, 'opacity', (1 - c01((E - 0.72) / 0.26)).toFixed(3));
     window.__introP = p;
   }
 
