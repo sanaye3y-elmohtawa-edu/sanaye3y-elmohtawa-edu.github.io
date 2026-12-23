@@ -264,6 +264,18 @@
   if (window.__hdrTick) return;
   var doc = document, S = { ready: false };
 
+  /* port note: the education intro script inserts its own large portrait (#rbiPhoto)
+     which main has no equivalent of; main's header tick owns the only portrait here,
+     so the extra one is removed from the DOM (not just hidden). */
+  function killPhoto() {
+    var p0 = doc.getElementById('rbiPhoto');
+    if (p0 && p0.parentNode) p0.parentNode.removeChild(p0);
+  }
+  killPhoto();
+  if (window.MutationObserver) {
+    new MutationObserver(killPhoto).observe(doc.documentElement, { childList: true, subtree: true });
+  }
+
   /* port note: on main these brand rules come from its own CSS pass (mx-extra-css).
      They are mounted here, with !important because the education topbar writes an
      inline opacity on .brand. Same declarations, same values. */
