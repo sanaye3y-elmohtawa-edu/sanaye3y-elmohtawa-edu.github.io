@@ -295,6 +295,19 @@
     sp0.id = 'rbiWordSpacer';
     var r0 = w0.getBoundingClientRect();
     sp0.style.cssText = 'height:' + r0.height.toFixed(1) + 'px;width:1px;flex:0 0 auto';
+    /* port note: the education intro script rewrites word.style.transform on every
+       frame with its own target, which replaces the inline priority main's tick sets.
+       Its writes are swallowed here so main's transform is the only one applied. */
+    (function (el) {
+      var own = el.style, hidden = own.transform;
+      try {
+        Object.defineProperty(own, 'transform', {
+          configurable: true,
+          get: function () { return hidden || ''; },
+          set: function (v) { hidden = v; }
+        });
+      } catch (e) { }
+    })(w0);
     w0.parentNode.insertBefore(sp0, w0);
     var sec0 = doc.getElementById('rbIntro') || doc.body;
     sec0.appendChild(lk);
