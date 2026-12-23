@@ -454,7 +454,52 @@
     }
     return true;
   }
-  function apply() { font(); inject(); portrait(); }
+  /* the phone layout: forced in flow with inline !important so the site's own
+     order / absolute rules cannot fight it */
+  var MOB = [['.o3', 1], ['.o1', 2], ['.o2', 3], ['.open-photo', 4], ['.o4', 5], ['.o5', 6], ['.open-lede', 7]];
+  function layout() {
+    var host = document.querySelector('#top .hero-sticky');
+    if (!host) return;
+    var mob = (window.innerWidth || 1200) <= 1000;
+    if (mob) {
+      host.style.setProperty('display', 'flex', 'important');
+      host.style.setProperty('flex-direction', 'column', 'important');
+      host.style.setProperty('align-items', 'stretch', 'important');
+      host.style.setProperty('height', 'auto', 'important');
+      host.style.setProperty('min-height', '0', 'important');
+      host.style.setProperty('position', 'relative', 'important');
+      for (var i = 0; i < MOB.length; i++) {
+        var el = host.querySelector(MOB[i][0]);
+        if (!el) continue;
+        el.style.setProperty('order', String(MOB[i][1]), 'important');
+        el.style.setProperty('position', 'static', 'important');
+        el.style.setProperty('width', 'auto', 'important');
+        el.style.setProperty('float', 'none', 'important');
+        el.style.setProperty('left', 'auto', 'important');
+        el.style.setProperty('top', 'auto', 'important');
+      }
+      var ph = host.querySelector('.open-photo');
+      if (ph) {
+        ph.style.setProperty('height', '32svh', 'important');
+        ph.style.setProperty('min-height', '200px', 'important');
+        ph.style.setProperty('display', 'flex', 'important');
+        ph.style.setProperty('align-items', 'flex-end', 'important');
+        ph.style.setProperty('justify-content', 'center', 'important');
+        ph.style.setProperty('margin', '18px 0 6px', 'important');
+        ph.style.setProperty('opacity', '1', 'important');
+      }
+    } else {
+      ['display', 'flex-direction', 'align-items', 'height', 'min-height', 'position'].forEach(function (k) { host.style.removeProperty(k); });
+      for (var j = 0; j < MOB.length; j++) {
+        var e2 = host.querySelector(MOB[j][0]);
+        if (!e2) continue;
+        ['order', 'position', 'width', 'float', 'left', 'top'].forEach(function (k) { e2.style.removeProperty(k); });
+      }
+      var ph2 = host.querySelector('.open-photo');
+      if (ph2) ['height', 'min-height', 'display', 'align-items', 'justify-content', 'margin', 'opacity'].forEach(function (k) { ph2.style.removeProperty(k); });
+    }
+  }
+  function apply() { font(); inject(); portrait(); layout(); }
   apply();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
   window.addEventListener('load', apply);
@@ -527,7 +572,7 @@
     paint();
     measure();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', function(){ layout(); onScroll(); });
     setTimeout(measure, 400);
     setTimeout(measure, 1200);
     setTimeout(measure, 2600);
