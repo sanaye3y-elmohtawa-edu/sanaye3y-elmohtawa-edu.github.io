@@ -435,6 +435,12 @@
     var bar = q('.topbar'); if (bar) bar.classList.toggle('intro-clear', sy < 260);
     S.name.classList.add('ride');
     S.brand.classList.toggle('on', E > 0.55);
+    /* port note: main's settled word lands exactly on its own header wordmark, so the two
+       overlap into one mark. Here the education header wordmark uses its own typeface and
+       size, so leaving the ported word visible next to it shows two wordmarks at once.
+       The ported word is therefore hidden the moment it has landed; the header wordmark
+       is what stays. Nothing else about main's motion is changed. */
+    sp(h1, 'visibility', E > 0.995 ? 'hidden' : 'visible');
     window.__introP = p;
   }
 
