@@ -372,6 +372,13 @@
     var E = sm(p);
     var Ec = sm(c01((p - 0.08) / 0.92));
     var h1 = S.h1, fig = S.fig;
+    /* port note: main reads the brand box once, because nothing on main moves it.
+       Here the topbar is laid out differently on first paint, so the dock target is
+       re-read every tick from the live brand box. Same formulas as measure(). */
+    var brr = S.brand.getBoundingClientRect();
+    S.ex = (brr.left + brr.width / 2) - (S.ow * S.sEnd) / 2;
+    S.ey = (brr.top + brr.height / 2) - (S.oh * S.sEnd) / 2 + (S.mob ? 18.5 : 4.5);
+    S.cy1 = (S.ey + (S.oh * S.sEnd) / 2) - S.c1 / 2;
     var sc = 1 + (S.sEnd - 1) * E;
     sp(h1, 'transform', 'translate3d(' + ((S.ex - S.sx) * E).toFixed(2) + 'px,' + ((S.ey - S.sy0) * E).toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')');
     var cS = S.c0 + (S.c1 - S.c0) * Ec;
