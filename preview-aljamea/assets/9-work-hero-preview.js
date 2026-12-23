@@ -338,55 +338,86 @@
 
 
 /* ============================================================================
-   preview-only pass (23 Dec, v2): the opening statement block
-   1. typography: one editorial ladder with a real headline - bigger, heavier,
-      tighter; Fraunces display cut for the headline and the closing line, the
-      site sans for the two small captions
-   2. motion: every sentence rises out of its own mask on scroll, one after the
-      other, and the closing line lands last (no autoplay)
-   3. the drifting photo strip inside a case story is removed
-   Copy is untouched, character for character. Nothing here touches the header,
-   the circle, the cards or the section order.
+   preview-only pass (23 Dec, v3): the opening statement block, redesigned
+   1. new type system: Instrument Serif (display) for the headline, the accent
+      line and the closing line; the site sans for the two small captions and
+      the body line. One ladder: 96 / 34 / 31 / 18 / 13 / 10.
+   2. new arrangement: the lines leave the two narrow side rails and become one
+      left-aligned editorial column - kicker, headline, accent, body, caption -
+      with the portrait standing on the right and the closing line running wide
+      underneath it.
+   3. the portrait: the chess photo is replaced by the cut-out portrait.
+   4. motion: a calm fade-and-rise, no masks, no clip, no jump.
+   Copy is untouched, character for character. The header, the circle, the
+   cards and the section order are not touched.
    ============================================================================ */
 (function () {
   var CSS = [
-    /* ---- 1. the type: one ladder, headline first ---- */
-    '#top .oline,#top .open-lede{font-family:"Fraunces",Georgia,"Times New Roman",serif!important;font-optical-sizing:auto!important;font-weight:400!important;-webkit-font-smoothing:antialiased!important;text-rendering:optimizeLegibility!important}',
+    /* ---- 1. the type ---- */
+    '#top .oline.o1,#top .oline.o2,#top .open-lede{font-family:"Instrument Serif",Georgia,"Times New Roman",serif!important;font-weight:400!important;-webkit-font-smoothing:antialiased!important}',
     /* headline */
-    '#top .oline.o1{font-size:clamp(32px,3.5vw,56px)!important;font-weight:600!important;line-height:.98!important;letter-spacing:-.028em!important;font-variation-settings:"opsz" 132,"SOFT" 0,"WONK" 0!important;text-wrap:balance!important;margin:0 0 clamp(14px,1.2vw,18px)!important}',
-    /* small caption above the accent line */
-    '#top .oline.o3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:10.5px!important;font-weight:700!important;letter-spacing:.34em!important;text-transform:uppercase!important;line-height:1.5!important;color:#7a6a63!important;margin:0 0 clamp(10px,1vw,14px)!important}',
-    /* accent line, spoken */
-    '#top .oline.o2{font-size:clamp(19px,1.7vw,27px)!important;line-height:1.22!important;letter-spacing:-.01em!important;font-style:italic!important;color:var(--accent)!important;text-wrap:pretty!important;margin:0!important}',
-    /* second spoken line */
-    '#top .oline.o4{font-size:clamp(23px,2.05vw,33px)!important;font-weight:500!important;line-height:1.16!important;letter-spacing:-.018em!important;text-wrap:balance!important;margin:0!important}',
-    /* small caption, closing the right column */
-    '#top .oline.o5{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:13.6px!important;font-weight:400!important;line-height:1.7!important;letter-spacing:0!important;color:#5c534d!important;text-wrap:pretty!important;margin:clamp(14px,1.4vw,20px) 0 0!important}',
-    /* the payoff line */
-    '#top .open-lede{font-size:clamp(26px,2.35vw,42px)!important;font-weight:500!important;line-height:1.2!important;letter-spacing:-.022em!important;font-variation-settings:"opsz" 96,"SOFT" 0,"WONK" 0!important;text-wrap:pretty!important;max-width:44ch!important;margin:clamp(34px,3vw,48px) auto 0!important;color:#14110f!important}',
-    /* ---- 2. the reveal: wide screens, one beat per line, driven by scroll ---- */
+    '#top .oline.o1{font-size:clamp(46px,5.9vw,96px)!important;line-height:.93!important;letter-spacing:-.015em!important;color:#14110f!important;text-wrap:balance!important;margin:0!important}',
+    /* kicker */
+    '#top .oline.o3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:10px!important;font-weight:600!important;letter-spacing:.38em!important;text-transform:uppercase!important;line-height:1.4!important;color:#8a7a72!important;margin:0!important}',
+    /* accent line */
+    '#top .oline.o2{font-style:italic!important;font-size:clamp(20px,1.85vw,31px)!important;line-height:1.12!important;letter-spacing:0!important;color:var(--accent)!important;text-wrap:pretty!important;margin:0!important}',
+    /* body line */
+    '#top .oline.o4{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:clamp(15px,1.15vw,18px)!important;font-weight:400!important;line-height:1.62!important;letter-spacing:0!important;color:#3a3330!important;text-wrap:pretty!important;max-width:42ch!important;margin:0!important}',
+    /* small caption */
+    '#top .oline.o5{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:13px!important;font-weight:400!important;line-height:1.7!important;letter-spacing:0!important;color:#5c534d!important;text-wrap:pretty!important;max-width:44ch!important;margin:0!important}',
+    /* the closing line */
+    '#top .open-lede{font-size:clamp(23px,1.95vw,34px)!important;line-height:1.18!important;letter-spacing:-.008em!important;color:#14110f!important;text-wrap:pretty!important;max-width:40ch!important;margin:0!important}',
+    /* ---- 2. the arrangement: one column of type, the portrait standing beside it ---- */
     '@media (min-width:1001px){',
-    '  #top .oline,#top .open-lede{opacity:0!important;transform:translate3d(0,.42em,0)!important;clip-path:inset(-22% -12% 104% -12%)!important;transition:opacity .7s cubic-bezier(.25,.8,.3,1),transform 1.05s cubic-bezier(.19,.72,.24,1),clip-path 1.12s cubic-bezier(.3,.62,.24,1)!important;will-change:opacity,transform,clip-path}',
-    '  #top .oline.ab-on,#top .open-lede.ab-on{opacity:1!important;transform:none!important;clip-path:inset(-22% -12% -22% -12%)!important}',
+    '  #top .hero-sticky{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:clamp(14px,1.4vw,26px)!important;row-gap:0!important;align-content:center!important}',
+    '  #top .open-side{display:contents!important}',
+    '  #top .oline{text-align:left!important}',
+    '  #top .oline.o3{grid-column:1/7;grid-row:1;align-self:end;margin-bottom:clamp(12px,1.2vw,20px)!important}',
+    '  #top .oline.o1{grid-column:1/8;grid-row:2}',
+    '  #top .oline.o2{grid-column:1/7;grid-row:3;margin-top:clamp(12px,1.2vw,22px)!important}',
+    '  #top .oline.o4{grid-column:1/7;grid-row:4;margin-top:clamp(20px,2.2vw,38px)!important}',
+    '  #top .oline.o5{grid-column:1/7;grid-row:5;margin-top:clamp(10px,1vw,16px)!important}',
+    '  #top .open-photo{grid-column:8/13;grid-row:1/6;align-self:end!important;justify-self:end!important;aspect-ratio:auto!important;width:100%!important;height:min(70svh,640px)!important;display:flex!important;align-items:flex-end!important;justify-content:flex-end!important;overflow:visible!important;margin:0!important}',
+    '  #top .open-photo img{width:auto!important;height:100%!important;max-width:100%!important;object-fit:contain!important;object-position:bottom right!important;opacity:1!important;mix-blend-mode:normal!important;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;border-radius:0!important}',
+    '  #top .open-lede{grid-column:1/9;grid-row:6;text-align:left!important;margin-top:clamp(26px,3vw,52px)!important;margin-left:0!important;margin-right:0!important}',
+    /* ---- 3. the motion: a calm fade and rise, one beat per line ---- */
+    '  #top .oline,#top .open-lede{opacity:0!important;transform:translate3d(0,20px,0)!important;clip-path:none!important;transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform 1.05s cubic-bezier(.22,.61,.36,1)!important;will-change:opacity,transform}',
+    '  #top .oline.ab-on,#top .open-lede.ab-on{opacity:1!important;transform:none!important}',
+    '  #top .oline.o1.ab-on{transition-delay:.05s}',
+    '  #top .oline.o2.ab-on{transition-delay:.10s}',
+    '  #top .oline.o4.ab-on{transition-delay:.15s}',
+    '  #top .oline.o5.ab-on{transition-delay:.20s}',
     '}',
-    /* ---- 2b. phones and tablets: the site shows one line at a time, so the same wipe rides that step ---- */
+    /* ---- 4. phones and tablets: the same column, stacked, nothing pinned ---- */
     '@media (max-width:1000px){',
-    '  #top .oline.o1{font-size:clamp(30px,7.6vw,40px)!important;font-weight:600!important;line-height:1.02!important;letter-spacing:-.03em!important;margin:0 0 12px!important}',
-    '  #top .oline.o3{font-size:10px!important;letter-spacing:.26em!important;margin:0 0 10px!important}',
-    '  #top .oline.o2{font-size:clamp(19px,5vw,24px)!important;line-height:1.2!important;font-style:italic!important;margin:0!important}',
-    '  #top .oline.o4{font-size:clamp(21px,5.4vw,28px)!important;font-weight:500!important;line-height:1.14!important;letter-spacing:-.02em!important;margin:0!important}',
-    '  #top .oline.o5{font-size:13.5px!important;line-height:1.6!important;margin:14px 0 0!important}',
-    '  #top .open-lede{font-size:clamp(23px,5.8vw,30px)!important;font-weight:500!important;line-height:1.24!important;letter-spacing:-.02em!important;margin:28px auto 0!important}',
-    '  #top .oline,#top .open-lede{opacity:0!important;clip-path:inset(-6% -4% 104% -4%)!important;transition:opacity .5s ease-out,clip-path .95s cubic-bezier(.3,.62,.24,1)!important}',
-    '  #top .oline.seq-on,#top .open-lede.seq-on{opacity:1!important;clip-path:inset(-6% -4% -6% -4%)!important}',
+    '  #top .hero-sticky{position:relative!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;padding:clamp(24px,6vw,40px) clamp(18px,5vw,28px) clamp(30px,7vw,46px)!important;row-gap:0!important}',
+    '  #top .open-side{display:contents!important}',
+    '  #top .oline{text-align:left!important;position:static!important;opacity:1!important;clip-path:none!important;transform:none!important;margin:0!important}',
+    '  #top .oline.o1{font-size:clamp(34px,9.4vw,48px)!important;line-height:.98!important;margin-top:12px!important}',
+    '  #top .oline.o2{font-size:clamp(19px,5.2vw,26px)!important;margin-top:14px!important}',
+    '  #top .open-photo{position:static!important;width:100%!important;height:32svh!important;min-height:200px!important;margin:20px 0 4px!important;display:flex!important;align-items:flex-end!important;justify-content:center!important}',
+    '  #top .open-photo img{height:100%!important;width:auto!important;max-width:100%!important;object-fit:contain!important;opacity:1!important;mix-blend-mode:normal!important;-webkit-mask-image:none!important;mask-image:none!important;border-radius:0!important}',
+    '  #top .oline.o4{font-size:16px!important;line-height:1.55!important;margin-top:18px!important;max-width:none!important}',
+    '  #top .oline.o5{font-size:13px!important;line-height:1.65!important;margin-top:10px!important;max-width:none!important}',
+    '  #top .open-lede{position:static!important;font-size:clamp(22px,6vw,30px)!important;line-height:1.2!important;margin:24px 0 0!important;max-width:none!important;opacity:1!important;clip-path:none!important}',
     '}',
-    /* ---- 3. no photo strip drifting in from the sides of a case story ---- */
+    /* ---- 5. no photo strip drifting in from the sides of a case story ---- */
     '.cm-drift{display:none!important}',
     '@media (prefers-reduced-motion:reduce){',
     '  #top .oline,#top .open-lede{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}',
     '}'
   ].join('\n');
 
+  var PORTRAIT = '/preview-aljamea/assets/portrait-cutout.webp?v=1';
+
+  function font() {
+    if (document.getElementById('pv-statement-font')) return;
+    var l = document.createElement('link');
+    l.id = 'pv-statement-font';
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap';
+    document.head.appendChild(l);
+  }
   function inject() {
     var old = document.getElementById('pv-statement-css');
     if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -395,14 +426,28 @@
     s.textContent = CSS;
     document.head.appendChild(s);
   }
-  inject();
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', inject);
+  /* the chess photo becomes the cut-out portrait */
+  function portrait() {
+    var f = document.querySelector('#top .open-photo');
+    if (!f) return false;
+    var im = f.querySelector('img');
+    if (!im) return false;
+    if ((im.getAttribute('src') || '').indexOf('portrait-cutout') < 0) {
+      im.removeAttribute('width');
+      im.removeAttribute('height');
+      im.setAttribute('src', PORTRAIT);
+    }
+    return true;
   }
+  function apply() { font(); inject(); portrait(); }
+  apply();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  window.addEventListener('load', apply);
+  var n = 0, iv = setInterval(function () { apply(); if (++n > 20) clearInterval(iv); }, 400);
 
   /* ---------- the scroll-linked beats (wide screens) ---------- */
   var SEL = ['.o1', '.o3', '.o2', '.o4', '.o5'];
-  var TH = [0.04, 0.12, 0.26, 0.40, 0.56];
+  var TH = [0.04, 0.10, 0.22, 0.34, 0.46];
   var els = null, ledeEl = null, ledeOn = false, best = 0, raf = 0;
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   function wide() { return (window.innerWidth || 1200) > 1000; }
@@ -433,10 +478,10 @@
       else els[i].classList.remove('ab-on');
     }
     if (ledeEl) {
-      if (!ledeOn && best >= 0.62) {
+      if (!ledeOn && best >= 0.58) {
         var r = ledeEl.getBoundingClientRect();
         var vh = window.innerHeight || 800;
-        if (r.top < vh * 0.98) ledeOn = true;
+        if (r.top < vh * 0.99) ledeOn = true;
       }
       if (ledeOn) ledeEl.classList.add('ab-on');
       else ledeEl.classList.remove('ab-on');
