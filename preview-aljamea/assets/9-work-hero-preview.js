@@ -451,6 +451,7 @@
     '  #top .v4-ring{display:none!important}',
     '  #top.hero-wrap.open.seq .oline.o4{order:5!important;font-size:16.5px!important;line-height:1.55!important;margin-top:16px!important}',
     '  #top.hero-wrap.open.seq .oline.o5{order:6!important;font-size:15px!important;line-height:1.62!important;margin-top:12px!important}',
+    '  #top.hero-wrap.open.seq .oline.o1,#top.hero-wrap.open.seq .oline.o2,#top.hero-wrap.open.seq .oline.o3,#top.hero-wrap.open.seq .oline.o4,#top.hero-wrap.open.seq .oline.o5,#top.hero-wrap.open.seq .open-lede{width:auto!important;max-width:none!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;position:static!important;text-align:left!important}',
     '  #top.hero-wrap.open.seq .open-lede{order:7!important;font-size:clamp(19px,5.4vw,26px)!important;line-height:1.24!important;margin-top:22px!important;text-align:left!important}',
     '}',
 
