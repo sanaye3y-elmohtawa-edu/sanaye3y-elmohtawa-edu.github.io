@@ -284,8 +284,12 @@
     var st = doc.createElement('style');
     st.id = 'hdr-css';
     st.textContent = '.topbar .mx-hb{opacity:0!important}' +
-      '.topbar .brand{opacity:0!important;transition:opacity .3s ease!important}' +
-      '.topbar .brand.on{opacity:1!important}' +
+      /* port note: the client wants one wordmark only. The static header wordmark is taken out
+         of sight for good and the travelling hero wordmark becomes the header mark when it
+         lands. visibility (not display) keeps the header's layout box, which is what the dock
+         position is measured from. */
+      '.topbar .brand{opacity:0!important;visibility:hidden!important;transition:none!important}' +
+      '.topbar .brand.on{opacity:0!important;visibility:hidden!important}' +
       '.topbar .brand-en{display:none!important}' +
       '.topbar.intro-clear{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important}' +
       '#rbIntro .rbi-stage{transform:none!important}';
@@ -440,11 +444,9 @@
        size, so leaving the ported word visible next to it shows two wordmarks at once.
        The ported word is therefore hidden the moment it has landed; the header wordmark
        is what stays. Nothing else about main's motion is changed. */
-    sp(h1, 'visibility', E > 0.995 ? 'hidden' : 'visible');
-    /* port note: the ported word reaches the header wordmark a couple of pixels off and in a
-       different typeface, so for the last stretch the two would read as two marks. The word
-       dissolves into the header mark over the final part of the travel instead. */
-    sp(h1.parentNode, 'opacity', (1 - c01((E - 0.72) / 0.26)).toFixed(3));
+    /* port note: one wordmark only, per the client. The ported word is not hidden after it
+       lands: it is the header wordmark from then on, sitting in the brand position. */
+    sp(h1.parentNode, 'opacity', '1');
     window.__introP = p;
   }
 
