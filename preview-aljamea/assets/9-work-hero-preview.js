@@ -344,13 +344,13 @@
        jump and no size change. */
     var w = q('h1.rbi-word');
     var wb = w ? w.getBoundingClientRect().bottom : 0;
-    if (wb > 2) S.outAt = null;
-    if (S.outAt === null && wb <= 2) S.outAt = sy;
     var f = S.fig;
     f.style.width = S.c1.toFixed(1) + 'px';
     f.style.height = S.c1.toFixed(1) + 'px';
     f.style.transform = 'translate3d(' + S.cx1 + 'px,' + S.cy1 + 'px,0)';
-    var op = (S.outAt === null) ? 0 : c01((sy - S.outAt) / 140);
+    /* v7: the fade is a pure function of the wordmark's own position, so a fast
+       fling or a restored scroll position can never leave the header hidden. */
+    var op = c01(-wb / 140);
     f.style.opacity = op.toFixed(3);
     doc.documentElement.classList.toggle('hdr-docked', op > 0.85);
   }
