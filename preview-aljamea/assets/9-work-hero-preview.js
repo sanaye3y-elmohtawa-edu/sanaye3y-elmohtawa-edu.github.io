@@ -258,45 +258,23 @@
   kick();
 })();
 
-/* ---- header motion: nothing in the top bar at scroll 0; the hero mark and a circular
-   logo travel up on scroll and settle in the top corners, then stay fixed. ---- */
+/* ---- header motion v2: nothing docked at scroll 0; the hero mark and the circle travel up
+   with the scroll and settle in the top corners, then stay fixed. Replaces the intro tick. ---- */
 (function () {
-  if (window.__hdrEdu) return;
+  if (window.__hdrTick) return;
   var doc = document, S = { ready: false };
-
-  /* preview (23 Dec): the big centred portrait circle is gone from the education hero.
-     Only the small corner circle remains. The big one is removed from the DOM, not hidden,
-     and is taken out again if anything puts it back. */
-  function killPhoto() {
-    var p = doc.getElementById('rbiPhoto');
-    if (p && p.parentNode) p.parentNode.removeChild(p);
-  }
-  killPhoto();
-  if (window.MutationObserver) {
-    new MutationObserver(killPhoto).observe(doc.documentElement, { childList: true, subtree: true });
-  }
-
   function cw() { return doc.documentElement.clientWidth || window.innerWidth; }
   function sm(t) { return t * t * (3 - 2 * t); }
   function c01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function q(s) { return doc.querySelector(s); }
+  function sp(el, k, v) { if (el) el.style.setProperty(k, v, 'important'); }
 
-  function style() {
-    if (doc.getElementById('hdr-css')) return;
-    var st = doc.createElement('style');
-    st.id = 'hdr-css';
-    st.textContent = '.topbar .mx-hb{opacity:0!important}' +
-      'html:not(.hdr-docked) .topbar .brand{opacity:0!important}' +
-      '.topbar .brand{transition:opacity .45s ease!important}' +
-      '#rbIntro .rbi-stage{transform:none!important}';
-    (doc.head || doc.documentElement).appendChild(st);
-  }
   function layer() {
     var L = doc.getElementById('hdr-layer');
     if (!L) {
       L = doc.createElement('div');
       L.id = 'hdr-layer';
-      L.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:260;overflow:visible';
+      L.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:60;overflow:visible';
       doc.body.appendChild(L);
     }
     var f = L.querySelector('figure.hdr-circle');
@@ -305,7 +283,7 @@
       f.className = 'hdr-circle';
       f.style.cssText = 'position:absolute;left:0;top:0;margin:0;padding:0;border:0;border-radius:50%;overflow:hidden;box-shadow:0 8px 22px rgba(20,17,15,.12);will-change:transform';
       var im = doc.createElement('img');
-      im.src = '/assets/mustafa-portrait-orange.jpg?v=e2';
+      im.src = '/assets/mustafa-portrait-orange.jpg';
       im.alt = 'Mustafa Mahmoud';
       im.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block';
       f.appendChild(im);
@@ -313,59 +291,72 @@
     }
     return f;
   }
+
   function measure() {
-    var h1 = q('h1.rbi-word'), hb = q('.topbar .mx-hb');
-    if (!h1 || !hb) return false;
+    var h1 = q('#rbIntro h1.rbi-word'), brand = q('.topbar .brand'), name = q('#rbIntro .rbi-stage');
+    if (!h1 || !brand || !name) return false;
     var vw = cw(), vh = window.innerHeight;
-    if (S.ready && S.vw === vw && S.vh === vh) return true;
-    S.vw = vw; S.vh = vh; S.mob = vw < 860;
-    S.fig = layer(); S.hb = hb;
-    var sy = window.pageYOffset || doc.documentElement.scrollTop || 0;
-    var r = h1.getBoundingClientRect(), hbR = hb.getBoundingClientRect();
+    if (S.ready && S.vw === vw && S.vh === vh && S.h1 === h1) return true;
+    var site = q('#name .name-orange');
+    if (site) sp(site, 'display', 'none');
+    var orig = q('#name .open-lockup h1');
+    S.vw = vw; S.vh = vh; S.h1 = h1; S.brand = brand; S.name = name;
+    S.fig = layer();
+    S.mob = vw < 860;
+    S.fs = orig ? (parseFloat(getComputedStyle(orig).fontSize) || 158) : (parseFloat(getComputedStyle(h1).fontSize) || 158);
+    sp(q('#rbIntro .rbi-stage'), 'transform', 'none');
+    sp(h1, 'font-size', S.fs.toFixed(2) + 'px');
+    sp(h1, 'transform', 'none');
+    sp(h1, 'transform-origin', '0 0');
+    sp(h1, 'will-change', 'transform');
+    var r = h1.getBoundingClientRect();
+    S.sx = r.left; S.sy0 = r.top; S.ow = r.width; S.oh = r.height;
+    var br = brand.getBoundingClientRect();
+    S.sEnd = 16 / S.fs;
+    S.ex = (br.left + br.width / 2) - (S.ow * S.sEnd) / 2;
+    S.ey = (br.top + br.height / 2) - (S.oh * S.sEnd) / 2 + (S.mob ? 18.5 : 4.5);
     S.c0 = S.mob ? 72 : 96;
     S.c1 = S.mob ? 34 : 36;
-    S.cx0 = r.left + r.width / 2 - S.c0 / 2;
-    S.cy0 = r.top + r.height - S.c0 * 0.45 + sy;
-    S.cx1 = Math.round(vw * 0.06);
-    S.cy1 = Math.round(hbR.top + hbR.height / 2 - S.c1 / 2);
-    S.travel = Math.max(160, Math.round(vh * 0.26));
-    S.outAt = null;
+    S.cx0 = (S.vw - S.c0) / 2;
+    S.cy0 = S.sy0 + S.oh - S.c0 * 0.45;
+    S.cx1 = Math.round(S.vw * 0.06);
+    S.cy1 = (S.ey + (S.oh * S.sEnd) / 2) - S.c1 / 2;
     S.ready = true;
     return true;
   }
+
   function tick() {
-    style();
     if (!measure()) return;
     var sy = window.pageYOffset || doc.documentElement.scrollTop || 0;
-    /* preview (23 Dec, v6): the circle only ever exists in its final header corner.
-       It fades in there and nowhere else, and only after the big wordmark has
-       completely left the screen. The wordmark itself moves up at exactly scroll
-       speed: the intro stage no longer adds its own exit push, so there is no
-       jump and no size change. */
-    var w = q('h1.rbi-word');
-    var wb = w ? w.getBoundingClientRect().bottom : 0;
-    var f = S.fig;
-    f.style.width = S.c1.toFixed(1) + 'px';
-    f.style.height = S.c1.toFixed(1) + 'px';
-    f.style.transform = 'translate3d(' + S.cx1 + 'px,' + S.cy1 + 'px,0)';
-    /* v7: the fade is a pure function of the wordmark's own position, so a fast
-       fling or a restored scroll position can never leave the header hidden. */
-    var op = c01(-wb / 140);
-    f.style.opacity = op.toFixed(3);
-    doc.documentElement.classList.toggle('hdr-docked', op > 0.85);
+    var p = c01(sy / (0.5 * S.vh));
+    var E = sm(p);
+    var Ec = sm(c01((p - 0.08) / 0.92));
+    var h1 = S.h1, fig = S.fig;
+    var sc = 1 + (S.sEnd - 1) * E;
+    sp(h1, 'transform', 'translate3d(' + ((S.ex - S.sx) * E).toFixed(2) + 'px,' + ((S.ey - S.sy0) * E).toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')');
+    var cS = S.c0 + (S.c1 - S.c0) * Ec;
+    fig.style.width = cS.toFixed(1) + 'px';
+    fig.style.height = cS.toFixed(1) + 'px';
+    fig.style.transform = 'translate3d(' + (S.cx0 + (S.cx1 - S.cx0) * Ec).toFixed(1) + 'px,' + (S.cy0 + (S.cy1 - S.cy0) * Ec).toFixed(1) + 'px,0)';
+    fig.style.opacity = Math.min(1, sy / 70).toFixed(3);
+    var box = h1.parentNode;
+    sp(box.querySelector('.rbi-below'), 'opacity', (1 - c01(sy / 120)).toFixed(3));
+    var caps = box.querySelectorAll('.lk-cap'), cf = 0.72 * (1 - c01((sy - 130) / 60));
+    for (var i = 0; i < caps.length; i++) { sp(caps[i], 'transform', 'none'); sp(caps[i], 'opacity', cf.toFixed(3)); }
+    /* port note: main whites out #name here; the education stage is already an
+       opaque cream panel, so those four lines are dropped to avoid a tint shift. */
+    var bar = q('.topbar'); if (bar) bar.classList.toggle('intro-clear', sy < 260);
+    S.name.classList.add('ride');
+    S.brand.classList.toggle('on', E > 0.55);
+    window.__introP = p;
   }
-  window.__hdrEdu = tick;
-  /* v8: update in a rAF after the scroll event. Reading layout inside the scroll
-     handler can return the pre-scroll position in this browser, which left the
-     header blank after a fast scroll. rAF always runs after layout. */
-  var sraf = 0;
-  function skick() { if (!sraf) sraf = requestAnimationFrame(function () { sraf = 0; tick(); }); }
-  window.addEventListener('scroll', skick, { passive: true });
+
+  window.__hdrTick = tick;
+  window.addEventListener('scroll', tick, { passive: true });
   window.addEventListener('resize', function () { S.ready = false; tick(); });
   doc.addEventListener('DOMContentLoaded', tick);
   setTimeout(tick, 50); setTimeout(tick, 400); setTimeout(tick, 1200); setTimeout(tick, 2500);
 })();
-
 /* ============================================================================
    preview-only pass (23 Dec, v4): the opening statement as a printed page.
    - the portrait is printed into the paper (no cutout edge, no floating photo)
@@ -637,34 +628,4 @@
   else boot();
 })();
 
-/* ============================================================================
-   preview-only pass (23 Dec, v4): the hero word behaves exactly like the live
-   main site's wordmark. On main the wordmark sits in the page and simply
-   scrolls up and away; only the portrait circle travels into the header.
-   The shared intro script (assets/5-rb-intro.js, used by production) shrinks
-   the word and flies it into the top-right corner. That is overridden here,
-   from this preview-only file, so the transition reads as one logo movement.
-   Copy, sizes and the word itself are untouched.
-   ============================================================================ */
-(function () {
-  if (window.__rbiWordMatch) return;
-  window.__rbiWordMatch = 1;
-  var doc = document;
-  function apply() {
-    var w = doc.getElementById('rbiWord'), b = doc.getElementById('rbiBelow');
-    if (!w) return;
-    var sy = window.pageYOffset || doc.documentElement.scrollTop || 0;
-    w.style.setProperty('transform', 'translate3d(0,' + (-sy).toFixed(1) + 'px,0)', 'important');
-    w.style.setProperty('opacity', '1', 'important');
-    if (b) {
-      b.style.setProperty('transform', 'translate3d(0,' + (-sy).toFixed(1) + 'px,0)', 'important');
-      var o = 1 - Math.min(1, Math.max(0, (sy - 20) / 120));
-      b.style.setProperty('opacity', o.toFixed(3), 'important');
-    }
-  }
-  function loop() { apply(); requestAnimationFrame(loop); }
-  window.addEventListener('scroll', apply, { passive: true });
-  window.addEventListener('resize', apply);
-  setTimeout(apply, 60); setTimeout(apply, 400); setTimeout(apply, 1200); setTimeout(apply, 2600);
-  requestAnimationFrame(loop);
-})();
+/* (removed in the main-port: main's own header tick now owns the word) */
