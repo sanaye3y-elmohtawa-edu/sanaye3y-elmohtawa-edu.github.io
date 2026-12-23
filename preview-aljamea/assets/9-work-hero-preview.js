@@ -321,12 +321,15 @@
     style();
     if (!measure()) return;
     var sy = window.pageYOffset || doc.documentElement.scrollTop || 0;
-    var Ec = sm(c01(sy / S.dockAt));
-    var f = S.fig, cS = S.c0 + (S.c1 - S.c0) * Ec;
-    f.style.width = cS.toFixed(1) + 'px';
-    f.style.height = cS.toFixed(1) + 'px';
-    f.style.transform = 'translate3d(' + (S.cx0 + (S.cx1 - S.cx0) * Ec).toFixed(1) + 'px,' + (S.cy0 + (S.cy1 - S.cy0) * Ec).toFixed(1) + 'px,0)';
-    f.style.opacity = Math.min(1, sy / 70).toFixed(3);
+    /* preview fix (23 Dec): the header circle no longer travels up from the middle of the
+       hero. It sits in its docked corner and only fades in as the top bar assembles, so the
+       scroll reads as one movement (the mark settling into the header) and no second logo
+       appears to fly off. */
+    var f = S.fig;
+    f.style.width = S.c1.toFixed(1) + 'px';
+    f.style.height = S.c1.toFixed(1) + 'px';
+    f.style.transform = 'translate3d(' + S.cx1.toFixed(1) + 'px,' + S.cy1.toFixed(1) + 'px,0)';
+    f.style.opacity = c01((sy - S.dockAt * 0.62) / (S.dockAt * 0.3)).toFixed(3);
     doc.documentElement.classList.toggle('hdr-docked', sy > S.dockAt * 0.9);
   }
   window.__hdrEdu = tick;
