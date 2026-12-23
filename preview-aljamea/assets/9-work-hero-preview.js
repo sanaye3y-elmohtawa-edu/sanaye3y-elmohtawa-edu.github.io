@@ -263,6 +263,42 @@
 (function () {
   if (window.__hdrTick) return;
   var doc = document, S = { ready: false };
+
+  /* port note: on main these brand rules come from its own CSS pass (mx-extra-css).
+     They are mounted here, with !important because the education topbar writes an
+     inline opacity on .brand. Same declarations, same values. */
+  function hdrCss() {
+    if (doc.getElementById('hdr-css')) return;
+    var st = doc.createElement('style');
+    st.id = 'hdr-css';
+    st.textContent = '.topbar .mx-hb{opacity:0!important}' +
+      '.topbar .brand{opacity:0!important;transition:opacity .3s ease!important}' +
+      '.topbar .brand.on{opacity:1!important}' +
+      '.topbar .brand-en{display:none!important}' +
+      '.topbar.intro-clear{background:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important}' +
+      '#rbIntro .rbi-stage{transform:none!important}';
+    (doc.head || doc.documentElement).appendChild(st);
+  }
+
+  /* port note: main keeps its word inside a fixed full-screen box (#lk2). The education
+     word sits in a sticky stage that scrolls away when the section ends, which would drag
+     a second wordmark back up the page. The same fixed box is created here and the word is
+     moved into it, with a spacer left behind so the caption block does not shift. */
+  function mountBox() {
+    if (doc.getElementById('rbiLk')) return;
+    var w0 = q('#rbIntro h1.rbi-word');
+    if (!w0 || !w0.parentNode) return;
+    var lk = doc.createElement('div');
+    lk.id = 'rbiLk';
+    lk.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100svh;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:31';
+    var sp0 = doc.createElement('div');
+    sp0.id = 'rbiWordSpacer';
+    var r0 = w0.getBoundingClientRect();
+    sp0.style.cssText = 'height:' + r0.height.toFixed(1) + 'px;width:1px;flex:0 0 auto';
+    w0.parentNode.insertBefore(sp0, w0);
+    doc.body.appendChild(lk);
+    lk.appendChild(w0);
+  }
   function cw() { return doc.documentElement.clientWidth || window.innerWidth; }
   function sm(t) { return t * t * (3 - 2 * t); }
   function c01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -293,10 +329,12 @@
   }
 
   function measure() {
+    hdrCss();
+    mountBox();
     var h1 = q('#rbIntro h1.rbi-word'), brand = q('.topbar .brand'), name = q('#rbIntro .rbi-stage');
     if (!h1 || !brand || !name) return false;
     var vw = cw(), vh = window.innerHeight;
-    if (S.ready && S.vw === vw && S.vh === vh && S.h1 === h1) return true;
+    if (S.ready && S.vw === vw && S.vh === vh && S.h1 === h1 && S.boxed) return true;
     var site = q('#name .name-orange');
     if (site) sp(site, 'display', 'none');
     var orig = q('#name .open-lockup h1');
@@ -321,6 +359,7 @@
     S.cy0 = S.sy0 + S.oh - S.c0 * 0.45;
     S.cx1 = Math.round(S.vw * 0.06);
     S.cy1 = (S.ey + (S.oh * S.sEnd) / 2) - S.c1 / 2;
+    S.boxed = true;
     S.ready = true;
     return true;
   }
