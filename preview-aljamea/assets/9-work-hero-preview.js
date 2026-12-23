@@ -369,7 +369,7 @@
     '#top .open-lede{font-size:clamp(20px,1.55vw,27px)!important;line-height:1.2!important;letter-spacing:-.006em!important;color:#14110f!important;text-wrap:pretty!important;max-width:44ch!important;margin:0!important}',
     /* ---- 2. the arrangement: one column of type, the portrait standing beside it ---- */
     '@media (min-width:1001px){',
-    '  #top .hero-sticky{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:clamp(14px,1.4vw,26px)!important;row-gap:0!important;align-content:center!important}',
+    '  #top .hero-sticky{display:grid!important;height:100svh!important;min-height:100svh!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:clamp(14px,1.4vw,26px)!important;row-gap:0!important;align-content:center!important}',
     '  #top .open-side{display:contents!important}',
     '  #top .oline{text-align:left!important}',
     '  #top .oline.o3{grid-column:1/7;grid-row:1;align-self:end;margin-bottom:clamp(12px,1.2vw,20px)!important}',
