@@ -421,6 +421,14 @@
     '  #top .open-lede{font-size:clamp(22px,6vw,29px)!important;line-height:1.22!important;margin:22px 0 0!important}',
     '}',
 
+    /* ---- 8. the seam under the intro panel, and phones stacked clean ---- */
+    'html,body{background:#f4efec!important}',
+    '@media (max-width:1000px){',
+    '  #top.hero-wrap,#top.hero-wrap.open.seq{height:auto!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}',
+    '  #top .hero-sticky,#top .hero-wrap.open.seq .hero-sticky{position:relative!important;top:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important}',
+    '  #top .open-photo,#top .hero-wrap.open.seq .open-photo{position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:18px 0 6px!important;width:100%!important;max-width:100%!important}',
+    '  #top .open-photo img,#top .hero-wrap.open.seq .open-photo img{transform:none!important;position:static!important}',
+    '}',
   ].join('\n');
 
   var PORTRAIT = '/preview-aljamea/assets/portrait-cutout.webp?v=1';
