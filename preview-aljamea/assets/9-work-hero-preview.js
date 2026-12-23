@@ -452,6 +452,20 @@
 
   window.__hdrTick = tick;
   window.addEventListener('scroll', tick, { passive: true });
+  /* port note: on main nothing in the header moves, so a scroll-driven tick is enough.
+     Here the education topbar slides its brand in from the right just after a scroll, so a
+     tick that ran mid-slide would leave the landed word on the brand's old position. The tick
+     keeps running for a moment after each scroll until the header has settled. */
+  var _raf = 0, _until = 0;
+  function _pump() {
+    if (performance.now() > _until) { _raf = 0; return; }
+    tick();
+    _raf = window.requestAnimationFrame(_pump);
+  }
+  window.addEventListener('scroll', function () {
+    _until = performance.now() + 1400;
+    if (!_raf) _raf = window.requestAnimationFrame(_pump);
+  }, { passive: true });
   window.addEventListener('resize', function () { S.ready = false; tick(); });
   doc.addEventListener('DOMContentLoaded', tick);
   setTimeout(tick, 50); setTimeout(tick, 400); setTimeout(tick, 1200); setTimeout(tick, 2500);
