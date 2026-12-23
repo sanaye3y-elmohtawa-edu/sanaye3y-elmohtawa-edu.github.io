@@ -257,3 +257,77 @@
   measureTops();
   kick();
 })();
+
+/* ---- header motion: nothing in the top bar at scroll 0; the hero mark and a circular
+   logo travel up on scroll and settle in the top corners, then stay fixed. ---- */
+(function () {
+  if (window.__hdrEdu) return;
+  var doc = document, S = { ready: false };
+  function cw() { return doc.documentElement.clientWidth || window.innerWidth; }
+  function sm(t) { return t * t * (3 - 2 * t); }
+  function c01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function q(s) { return doc.querySelector(s); }
+  function sp(el, k, v) { if (el) el.style.setProperty(k, v, 'important'); }
+
+  function style() {
+    if (doc.getElementById('hdr-css')) return;
+    var st = doc.createElement('style');
+    st.id = 'hdr-css';
+    st.textContent =
+      '.topbar .mx-hb{opacity:0!important}' +
+      'html:not(.hdr-docked) .topbar .brand{opacity:0!important}' +
+      'figure.hdr-logo{position:fixed;left:0;top:0;width:148px;height:148px;margin:0;border-radius:50%;overflow:hidden;z-index:260;pointer-events:none;box-shadow:0 30px 70px rgba(20,17,15,.22)}' +
+      'figure.hdr-logo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}';
+    (doc.head || doc.documentElement).appendChild(st);
+  }
+  function figEl() {
+    var f = doc.querySelector('figure.hdr-logo');
+    if (!f) {
+      f = doc.createElement('figure');
+      f.className = 'hdr-logo';
+      var im = doc.createElement('img');
+      im.src = '/assets/mustafa-portrait-orange.jpg?v=e2';
+      im.alt = 'Mustafa Mahmoud';
+      f.appendChild(im);
+      doc.body.appendChild(f);
+    }
+    return f;
+  }
+  function measure() {
+    var h1 = q('h1.rbi-word'), hb = q('.topbar .mx-hb');
+    if (!h1 || !hb) return false;
+    var vw = cw(), vh = window.innerHeight;
+    if (S.ready && S.vw === vw && S.vh === vh) return true;
+    S.vw = vw; S.vh = vh; S.mob = vw < 860;
+    S.fig = figEl(); S.hb = hb;
+    var sy = window.pageYOffset || doc.documentElement.scrollTop || 0;
+    var r = h1.getBoundingClientRect(), hbR = hb.getBoundingClientRect();
+    S.c0 = S.mob ? 104 : 148;
+    S.cx0 = (vw - S.c0) / 2;
+    S.cy0 = Math.max(64, (sy > 4 ? S.c0 * 0.95 : r.top) - (S.mob ? 24 : 30) - S.c0);
+    S.c1 = Math.round(hbR.width) || 42;
+    S.cx1 = Math.round(hbR.left);
+    S.cy1 = Math.round(hbR.top);
+    S.dockAt = 0.34 * vh;
+    S.ready = true;
+    return true;
+  }
+  function tick() {
+    style();
+    if (!measure()) return;
+    var sy = window.pageYOffset || doc.documentElement.scrollTop || 0;
+    var Ec = sm(c01(sy / S.dockAt));
+    var f = S.fig, cS = S.c0 + (S.c1 - S.c0) * Ec;
+    sp(f, 'width', cS.toFixed(1) + 'px');
+    sp(f, 'height', cS.toFixed(1) + 'px');
+    sp(f, 'left', (S.cx0 + (S.cx1 - S.cx0) * Ec).toFixed(1) + 'px');
+    sp(f, 'top', (S.cy0 + (S.cy1 - S.cy0) * Ec).toFixed(1) + 'px');
+    sp(f, 'opacity', '1');
+    doc.documentElement.classList.toggle('hdr-docked', sy > S.dockAt * 0.9);
+  }
+  window.__hdrEdu = tick;
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', function () { S.ready = false; tick(); });
+  doc.addEventListener('DOMContentLoaded', tick);
+  setTimeout(tick, 50); setTimeout(tick, 400); setTimeout(tick, 1200); setTimeout(tick, 2500);
+})();
