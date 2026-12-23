@@ -553,6 +553,7 @@
     }
     var isDone = step >= els.length;
     if (isDone !== done) { done = isDone; var t = document.getElementById('top'); if (t) t.classList.toggle('v4-done', done); }
+    if (!maskEl) maskEl = document.querySelector('.v4-mask');
     if (maskEl && ringP !== undefined) maskEl.setAttribute('stroke-dasharray', (Math.max(0, Math.min(1, ringP)) * 100).toFixed(2) + ' 100');
   }
 
@@ -579,16 +580,23 @@
 
   function boot() {
     inject(); loadFonts();
-    var img = document.querySelector('#top .open-photo img');
+    var tries = [0, 250, 700, 1400, 2400, 3800, 6000];
+    for (var i = 0; i < tries.length; i++) setTimeout(init, tries[i]);
+    if (!window.__v4freeze) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', function () { init(); });
+    }
+  }
+
+  function init() {
+    var stage = document.querySelector('#top .hero-sticky');
+    if (!stage) return false;
+    var img = stage.querySelector('.open-photo img');
     if (img && img.getAttribute('src') !== PORTRAIT) img.setAttribute('src', PORTRAIT);
-    ring();
-    if (!grab()) return;
+    if (!stage.querySelector('.v4-ring')) ring();
+    if (!els.length) { if (!grab()) return false; }
     tick();
-    if (window.__v4freeze) return;
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function () { tick(); });
-    setTimeout(function () { grab(); tick(); }, 700);
-    setTimeout(function () { grab(); tick(); }, 2000);
+    return true;
   }
 
   window.__v4set = function (step, ringP) { grab(); applyStep(step, ringP === undefined ? step / 6 : ringP); };
