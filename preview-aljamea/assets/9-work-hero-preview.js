@@ -336,25 +336,34 @@
   setTimeout(tick, 50); setTimeout(tick, 400); setTimeout(tick, 1200); setTimeout(tick, 2500);
 })();
 
+
 /* ============================================================================
-   preview-only pass (23 Dec): the opening statement block
-   1. typography: Fraunces for the spoken lines, the site sans for the small
-      captions, one editorial scale instead of the old Georgia 40/30/20 mix
+   preview-only pass (23 Dec, v2): the opening statement block
+   1. typography: one editorial ladder with a real headline - bigger, heavier,
+      tighter; Fraunces display cut for the headline and the closing line, the
+      site sans for the two small captions
    2. motion: every sentence rises out of its own mask on scroll, one after the
       other, and the closing line lands last (no autoplay)
    3. the drifting photo strip inside a case story is removed
-   Nothing here touches copy, order, the header, the circle or the cards.
+   Copy is untouched, character for character. Nothing here touches the header,
+   the circle, the cards or the section order.
    ============================================================================ */
 (function () {
   var CSS = [
-    /* ---- 1. the type ---- */
-    '#top .oline,#top .open-lede{font-family:"Fraunces",Georgia,"Times New Roman",serif!important;font-optical-sizing:auto!important;font-variation-settings:"SOFT" 18,"WONK" 0!important;font-weight:400!important;-webkit-font-smoothing:antialiased!important}',
-    '#top .oline.o1{font-size:clamp(27px,2.5vw,36px)!important;line-height:1.07!important;letter-spacing:-.022em!important;text-wrap:balance!important;margin:0 0 clamp(18px,1.7vw,26px)!important}',
-    '#top .oline.o2{font-size:clamp(18px,1.55vw,23px)!important;line-height:1.3!important;letter-spacing:-.004em!important;font-style:italic!important;color:var(--accent)!important;text-wrap:pretty!important;margin:0!important}',
-    '#top .oline.o3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:11px!important;font-weight:600!important;letter-spacing:.26em!important;text-transform:uppercase!important;line-height:1.5!important;color:#6b5b57!important;margin:0 0 clamp(16px,1.5vw,24px)!important}',
-    '#top .oline.o4{font-size:clamp(19px,1.72vw,25px)!important;line-height:1.24!important;letter-spacing:-.012em!important;text-wrap:balance!important;margin:0!important}',
-    '#top .oline.o5{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:clamp(14px,1.08vw,15.6px)!important;font-weight:400!important;line-height:1.65!important;letter-spacing:0!important;color:#5c534d!important;text-wrap:balance!important;margin:clamp(20px,1.9vw,30px) 0 0!important}',
-    '#top .open-lede{font-size:clamp(17px,1.66vw,25px)!important;line-height:1.44!important;letter-spacing:-.014em!important;text-wrap:pretty!important;max-width:58ch!important;margin:clamp(32px,3.6vw,56px) auto 0!important;color:#14110f!important}',
+    /* ---- 1. the type: one ladder, headline first ---- */
+    '#top .oline,#top .open-lede{font-family:"Fraunces",Georgia,"Times New Roman",serif!important;font-optical-sizing:auto!important;font-weight:400!important;-webkit-font-smoothing:antialiased!important;text-rendering:optimizeLegibility!important}',
+    /* headline */
+    '#top .oline.o1{font-size:clamp(32px,3.5vw,56px)!important;font-weight:600!important;line-height:.98!important;letter-spacing:-.028em!important;font-variation-settings:"opsz" 132,"SOFT" 0,"WONK" 0!important;text-wrap:balance!important;margin:0 0 clamp(14px,1.2vw,18px)!important}',
+    /* small caption above the accent line */
+    '#top .oline.o3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:10.5px!important;font-weight:700!important;letter-spacing:.34em!important;text-transform:uppercase!important;line-height:1.5!important;color:#7a6a63!important;margin:0 0 clamp(10px,1vw,14px)!important}',
+    /* accent line, spoken */
+    '#top .oline.o2{font-size:clamp(19px,1.7vw,27px)!important;line-height:1.22!important;letter-spacing:-.01em!important;font-style:italic!important;color:var(--accent)!important;text-wrap:pretty!important;margin:0!important}',
+    /* second spoken line */
+    '#top .oline.o4{font-size:clamp(23px,2.05vw,33px)!important;font-weight:500!important;line-height:1.16!important;letter-spacing:-.018em!important;text-wrap:balance!important;margin:0!important}',
+    /* small caption, closing the right column */
+    '#top .oline.o5{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:13.6px!important;font-weight:400!important;line-height:1.7!important;letter-spacing:0!important;color:#5c534d!important;text-wrap:pretty!important;margin:clamp(14px,1.4vw,20px) 0 0!important}',
+    /* the payoff line */
+    '#top .open-lede{font-size:clamp(26px,2.35vw,42px)!important;font-weight:500!important;line-height:1.2!important;letter-spacing:-.022em!important;font-variation-settings:"opsz" 96,"SOFT" 0,"WONK" 0!important;text-wrap:pretty!important;max-width:44ch!important;margin:clamp(34px,3vw,48px) auto 0!important;color:#14110f!important}',
     /* ---- 2. the reveal: wide screens, one beat per line, driven by scroll ---- */
     '@media (min-width:1001px){',
     '  #top .oline,#top .open-lede{opacity:0!important;transform:translate3d(0,.42em,0)!important;clip-path:inset(-22% -12% 104% -12%)!important;transition:opacity .7s cubic-bezier(.25,.8,.3,1),transform 1.05s cubic-bezier(.19,.72,.24,1),clip-path 1.12s cubic-bezier(.3,.62,.24,1)!important;will-change:opacity,transform,clip-path}',
@@ -362,11 +371,12 @@
     '}',
     /* ---- 2b. phones and tablets: the site shows one line at a time, so the same wipe rides that step ---- */
     '@media (max-width:1000px){',
-    '  #top .oline.o1,#top .oline.o2,#top .oline.o4,#top .open-lede{font-family:"Fraunces",Georgia,"Times New Roman",serif!important;letter-spacing:-.012em!important}',
-    '  #top .oline.o1{line-height:1.09!important}',
-    '  #top .oline.o2{line-height:1.2!important;font-style:italic!important}',
-    '  #top .oline.o4{line-height:1.18!important}',
-    '  #top .oline.o3{letter-spacing:.12em!important}',
+    '  #top .oline.o1{font-size:clamp(30px,7.6vw,40px)!important;font-weight:600!important;line-height:1.02!important;letter-spacing:-.03em!important;margin:0 0 12px!important}',
+    '  #top .oline.o3{font-size:10px!important;letter-spacing:.26em!important;margin:0 0 10px!important}',
+    '  #top .oline.o2{font-size:clamp(19px,5vw,24px)!important;line-height:1.2!important;font-style:italic!important;margin:0!important}',
+    '  #top .oline.o4{font-size:clamp(21px,5.4vw,28px)!important;font-weight:500!important;line-height:1.14!important;letter-spacing:-.02em!important;margin:0!important}',
+    '  #top .oline.o5{font-size:13.5px!important;line-height:1.6!important;margin:14px 0 0!important}',
+    '  #top .open-lede{font-size:clamp(23px,5.8vw,30px)!important;font-weight:500!important;line-height:1.24!important;letter-spacing:-.02em!important;margin:28px auto 0!important}',
     '  #top .oline,#top .open-lede{opacity:0!important;clip-path:inset(-6% -4% 104% -4%)!important;transition:opacity .5s ease-out,clip-path .95s cubic-bezier(.3,.62,.24,1)!important}',
     '  #top .oline.seq-on,#top .open-lede.seq-on{opacity:1!important;clip-path:inset(-6% -4% -6% -4%)!important}',
     '}',
