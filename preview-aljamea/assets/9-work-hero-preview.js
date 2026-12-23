@@ -286,7 +286,9 @@
     var st = doc.createElement('style');
     st.id = 'hdr-css';
     st.textContent = '.topbar .mx-hb{opacity:0!important}' +
-      'html:not(.hdr-docked) .topbar .brand{opacity:0!important}';
+      'html:not(.hdr-docked) .topbar .brand{opacity:0!important}' +
+      '.topbar .brand{transition:opacity .45s ease!important}' +
+      '#rbIntro .rbi-stage{transform:none!important}';
     (doc.head || doc.documentElement).appendChild(st);
   }
   function layer() {
@@ -335,21 +337,22 @@
     style();
     if (!measure()) return;
     var sy = window.pageYOffset || doc.documentElement.scrollTop || 0;
-    /* preview (23 Dec, v5): nothing enters the header until the big wordmark has
-       completely left the screen. The circle and the header wordmark fade in only
-       after that, so two wordmarks or two portraits are never on screen together. */
+    /* preview (23 Dec, v6): the circle only ever exists in its final header corner.
+       It fades in there and nowhere else, and only after the big wordmark has
+       completely left the screen. The wordmark itself moves up at exactly scroll
+       speed: the intro stage no longer adds its own exit push, so there is no
+       jump and no size change. */
     var w = q('h1.rbi-word');
     var wb = w ? w.getBoundingClientRect().bottom : 0;
     if (wb > 2) S.outAt = null;
     if (S.outAt === null && wb <= 2) S.outAt = sy;
-    var t = (S.outAt === null) ? 0 : c01((sy - S.outAt) / S.travel);
-    var Ec = sm(t);
-    var f = S.fig, cS = S.c0 + (S.c1 - S.c0) * Ec;
-    f.style.width = cS.toFixed(1) + 'px';
-    f.style.height = cS.toFixed(1) + 'px';
-    f.style.transform = 'translate3d(' + (S.cx0 + (S.cx1 - S.cx0) * Ec).toFixed(1) + 'px,' + (S.cy0 + (S.cy1 - S.cy0) * Ec).toFixed(1) + 'px,0)';
-    f.style.opacity = ((S.outAt === null) ? 0 : Math.min(1, (sy - S.outAt) / 80)).toFixed(3);
-    doc.documentElement.classList.toggle('hdr-docked', t > 0.82);
+    var f = S.fig;
+    f.style.width = S.c1.toFixed(1) + 'px';
+    f.style.height = S.c1.toFixed(1) + 'px';
+    f.style.transform = 'translate3d(' + S.cx1 + 'px,' + S.cy1 + 'px,0)';
+    var op = (S.outAt === null) ? 0 : c01((sy - S.outAt) / 140);
+    f.style.opacity = op.toFixed(3);
+    doc.documentElement.classList.toggle('hdr-docked', op > 0.85);
   }
   window.__hdrEdu = tick;
   window.addEventListener('scroll', tick, { passive: true });
