@@ -414,19 +414,19 @@
     '#top .open-side{display:contents!important}',
     '#top .oline,#top .open-lede{position:absolute!important;margin:0!important;z-index:3;text-wrap:pretty;clip-path:none!important;animation:none!important}',
     '#top .oline,#top .open-lede{position:absolute!important;margin:0!important;z-index:3;text-wrap:pretty;clip-path:none!important;animation:none!important}',
-    '#top.hero-wrap.open.seq .oline.o1{' + imp(D.o1) + ';left:5%!important;top:26.8%!important;width:25.5%!important;text-align:right!important;color:' + D.ink + '!important}',
-    '#top.hero-wrap.open.seq .oline.o3{' + imp(D.o3) + ';left:5%!important;top:14%!important;width:25.5%!important;text-align:right!important;text-transform:uppercase!important;color:' + D.soft + '!important}',
-    '#top.hero-wrap.open.seq .oline.o2{' + imp(D.o2) + ';left:32.5%!important;top:4%!important;width:35%!important;text-align:center!important;color:' + D.accent + '!important}',
-    '#top.hero-wrap.open.seq .oline.o4{' + imp(D.o4) + ';left:72.5%!important;top:19.5%!important;width:25.5%!important;text-align:left!important;color:' + D.muted + '!important}',
-    '#top.hero-wrap.open.seq .oline.o5{' + imp(D.o5) + ';left:72.5%!important;top:44.5%!important;width:25.5%!important;text-align:left!important;color:' + D.muted + '!important}',
-    '#top.hero-wrap.open.seq .open-lede{' + imp(D.lede) + ';left:19%!important;top:82.5%!important;width:62%!important;text-align:center!important;color:' + D.ink + '!important}',
+    '#top.hero-wrap.open.seq .oline.o1{' + imp(D.o1) + ';left:5%!important;top:29.5%!important;width:25.5%!important;text-align:right!important;color:' + D.ink + '!important}',
+    '#top.hero-wrap.open.seq .oline.o3{' + imp(D.o3) + ';left:5%!important;top:17.5%!important;width:25.5%!important;text-align:right!important;text-transform:uppercase!important;color:' + D.soft + '!important}',
+    '#top.hero-wrap.open.seq .oline.o2{' + imp(D.o2) + ';left:32.5%!important;top:9.5%!important;width:35%!important;text-align:center!important;color:' + D.accent + '!important}',
+    '#top.hero-wrap.open.seq .oline.o4{' + imp(D.o4) + ';left:72.5%!important;top:22.5%!important;width:25.5%!important;text-align:left!important;color:' + D.muted + '!important}',
+    '#top.hero-wrap.open.seq .oline.o5{' + imp(D.o5) + ';left:72.5%!important;top:46.5%!important;width:25.5%!important;text-align:left!important;color:' + D.muted + '!important}',
+    '#top.hero-wrap.open.seq .open-lede{' + imp(D.lede) + ';left:19%!important;top:79.5%!important;width:62%!important;text-align:center!important;color:' + D.ink + '!important}',
 
     /* ---- 3. the portrait, printed into the sheet ---- */
-    '#top .open-photo{position:absolute!important;left:50%!important;top:27%!important;width:auto!important;height:52%!important;margin:0!important;transform:translateX(-50%)!important;display:block!important;z-index:1;background:none!important;border:0!important;aspect-ratio:auto!important;max-height:none!important;overflow:visible!important}',
+    '#top .open-photo{position:absolute!important;left:50%!important;top:29%!important;width:auto!important;height:47%!important;margin:0!important;transform:translateX(-50%)!important;display:block!important;z-index:1;background:none!important;border:0!important;aspect-ratio:auto!important;max-height:none!important;overflow:visible!important}',
     '#top .open-photo img{display:block!important;height:100%!important;width:auto!important;max-width:none!important;object-fit:contain!important;opacity:1!important;filter:none!important;mix-blend-mode:normal!important;border-radius:0!important;-webkit-mask-image:none!important;mask-image:none!important}',
 
     /* ---- 4. the ring ---- */
-    '#top .v4-ring{position:absolute!important;left:8%!important;top:7%!important;width:84%!important;height:86%!important;z-index:2;pointer-events:none;overflow:visible}',
+    '#top .v4-ring{position:absolute!important;left:8%!important;top:10%!important;width:84%!important;height:82%!important;z-index:2;pointer-events:none;overflow:visible}',
 
     /* ---- 5. the reveal: one beat per line, the last one holds the light ---- */
     '#top .v4-line{opacity:0!important;transform:translate3d(0,16px,0)!important;transition:opacity .95s cubic-bezier(.22,.61,.36,1),transform 1.15s cubic-bezier(.19,.72,.24,1)!important;will-change:opacity,transform}',
