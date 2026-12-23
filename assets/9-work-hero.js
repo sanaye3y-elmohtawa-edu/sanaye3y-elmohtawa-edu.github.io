@@ -267,29 +267,34 @@
   function sm(t) { return t * t * (3 - 2 * t); }
   function c01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function q(s) { return doc.querySelector(s); }
-  function sp(el, k, v) { if (el) el.style.setProperty(k, v, 'important'); }
 
   function style() {
     if (doc.getElementById('hdr-css')) return;
     var st = doc.createElement('style');
     st.id = 'hdr-css';
-    st.textContent =
-      '.topbar .mx-hb{opacity:0!important}' +
-      'html:not(.hdr-docked) .topbar .brand{opacity:0!important}' +
-      'figure.hdr-logo{position:fixed;left:0;top:0;width:148px;height:148px;margin:0;border-radius:50%;overflow:hidden;z-index:260;pointer-events:none;box-shadow:0 30px 70px rgba(20,17,15,.22)}' +
-      'figure.hdr-logo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}';
+    st.textContent = '.topbar .mx-hb{opacity:0!important}' +
+      'html:not(.hdr-docked) .topbar .brand{opacity:0!important}';
     (doc.head || doc.documentElement).appendChild(st);
   }
-  function figEl() {
-    var f = doc.querySelector('figure.hdr-logo');
+  function layer() {
+    var L = doc.getElementById('hdr-layer');
+    if (!L) {
+      L = doc.createElement('div');
+      L.id = 'hdr-layer';
+      L.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:260;overflow:visible';
+      doc.body.appendChild(L);
+    }
+    var f = L.querySelector('figure.hdr-circle');
     if (!f) {
       f = doc.createElement('figure');
-      f.className = 'hdr-logo';
+      f.className = 'hdr-circle';
+      f.style.cssText = 'position:absolute;left:0;top:0;margin:0;padding:0;border:0;border-radius:50%;overflow:hidden;box-shadow:0 30px 70px rgba(20,17,15,.22);will-change:transform';
       var im = doc.createElement('img');
       im.src = '/assets/mustafa-portrait-orange.jpg?v=e2';
       im.alt = 'Mustafa Mahmoud';
+      im.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block';
       f.appendChild(im);
-      doc.body.appendChild(f);
+      L.appendChild(f);
     }
     return f;
   }
@@ -299,15 +304,15 @@
     var vw = cw(), vh = window.innerHeight;
     if (S.ready && S.vw === vw && S.vh === vh) return true;
     S.vw = vw; S.vh = vh; S.mob = vw < 860;
-    S.fig = figEl(); S.hb = hb;
+    S.fig = layer(); S.hb = hb;
     var sy = window.pageYOffset || doc.documentElement.scrollTop || 0;
     var r = h1.getBoundingClientRect(), hbR = hb.getBoundingClientRect();
     S.c0 = S.mob ? 104 : 148;
-    S.cx0 = (vw - S.c0) / 2;
-    S.cy0 = Math.max(64, (sy > 4 ? S.c0 * 0.95 : r.top) - (S.mob ? 24 : 30) - S.c0);
     S.c1 = Math.round(hbR.width) || 42;
-    S.cx1 = Math.round(hbR.left);
-    S.cy1 = Math.round(hbR.top);
+    S.cx0 = (vw - S.c0) / 2;
+    S.cy0 = Math.max(56, (sy > 4 ? S.c0 * 0.95 : r.top) - (S.mob ? 24 : 30) - S.c0);
+    S.cx1 = Math.round(hbR.left + (hbR.width - S.c1) / 2);
+    S.cy1 = Math.round(hbR.top + (hbR.height - S.c1) / 2);
     S.dockAt = 0.34 * vh;
     S.ready = true;
     return true;
@@ -318,11 +323,9 @@
     var sy = window.pageYOffset || doc.documentElement.scrollTop || 0;
     var Ec = sm(c01(sy / S.dockAt));
     var f = S.fig, cS = S.c0 + (S.c1 - S.c0) * Ec;
-    sp(f, 'width', cS.toFixed(1) + 'px');
-    sp(f, 'height', cS.toFixed(1) + 'px');
-    sp(f, 'left', (S.cx0 + (S.cx1 - S.cx0) * Ec).toFixed(1) + 'px');
-    sp(f, 'top', (S.cy0 + (S.cy1 - S.cy0) * Ec).toFixed(1) + 'px');
-    sp(f, 'opacity', '1');
+    f.style.width = cS.toFixed(1) + 'px';
+    f.style.height = cS.toFixed(1) + 'px';
+    f.style.transform = 'translate3d(' + (S.cx0 + (S.cx1 - S.cx0) * Ec).toFixed(1) + 'px,' + (S.cy0 + (S.cy1 - S.cy0) * Ec).toFixed(1) + 'px,0)';
     doc.documentElement.classList.toggle('hdr-docked', sy > S.dockAt * 0.9);
   }
   window.__hdrEdu = tick;
