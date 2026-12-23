@@ -356,17 +356,17 @@
     /* ---- 1. the type ---- */
     '#top .oline.o1,#top .oline.o2,#top .open-lede{font-family:"Instrument Serif",Georgia,"Times New Roman",serif!important;font-weight:400!important;-webkit-font-smoothing:antialiased!important}',
     /* headline */
-    '#top .oline.o1{font-size:clamp(46px,5.9vw,96px)!important;line-height:.93!important;letter-spacing:-.015em!important;color:#14110f!important;text-wrap:balance!important;margin:0!important}',
+    '#top .oline.o1{font-size:clamp(42px,5.2vw,80px)!important;line-height:.95!important;letter-spacing:-.015em!important;color:#14110f!important;text-wrap:balance!important;margin:0!important}',
     /* kicker */
     '#top .oline.o3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:10px!important;font-weight:600!important;letter-spacing:.38em!important;text-transform:uppercase!important;line-height:1.4!important;color:#8a7a72!important;margin:0!important}',
     /* accent line */
-    '#top .oline.o2{font-style:italic!important;font-size:clamp(20px,1.85vw,31px)!important;line-height:1.12!important;letter-spacing:0!important;color:var(--accent)!important;text-wrap:pretty!important;margin:0!important}',
+    '#top .oline.o2{font-style:italic!important;font-size:clamp(20px,1.75vw,28px)!important;line-height:1.14!important;letter-spacing:0!important;color:var(--accent)!important;text-wrap:pretty!important;margin:0!important}',
     /* body line */
-    '#top .oline.o4{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:clamp(15px,1.15vw,18px)!important;font-weight:400!important;line-height:1.62!important;letter-spacing:0!important;color:#3a3330!important;text-wrap:pretty!important;max-width:42ch!important;margin:0!important}',
+    '#top .oline.o4{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:clamp(15px,1.1vw,17.5px)!important;font-weight:400!important;line-height:1.6!important;letter-spacing:0!important;color:#3a3330!important;text-wrap:pretty!important;max-width:42ch!important;margin:0!important}',
     /* small caption */
     '#top .oline.o5{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;font-size:13px!important;font-weight:400!important;line-height:1.7!important;letter-spacing:0!important;color:#5c534d!important;text-wrap:pretty!important;max-width:44ch!important;margin:0!important}',
     /* the closing line */
-    '#top .open-lede{font-size:clamp(23px,1.95vw,34px)!important;line-height:1.18!important;letter-spacing:-.008em!important;color:#14110f!important;text-wrap:pretty!important;max-width:40ch!important;margin:0!important}',
+    '#top .open-lede{font-size:clamp(20px,1.55vw,27px)!important;line-height:1.2!important;letter-spacing:-.006em!important;color:#14110f!important;text-wrap:pretty!important;max-width:44ch!important;margin:0!important}',
     /* ---- 2. the arrangement: one column of type, the portrait standing beside it ---- */
     '@media (min-width:1001px){',
     '  #top .hero-sticky{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:clamp(14px,1.4vw,26px)!important;row-gap:0!important;align-content:center!important}',
@@ -374,12 +374,12 @@
     '  #top .oline{text-align:left!important}',
     '  #top .oline.o3{grid-column:1/7;grid-row:1;align-self:end;margin-bottom:clamp(12px,1.2vw,20px)!important}',
     '  #top .oline.o1{grid-column:1/8;grid-row:2}',
-    '  #top .oline.o2{grid-column:1/7;grid-row:3;margin-top:clamp(12px,1.2vw,22px)!important}',
-    '  #top .oline.o4{grid-column:1/7;grid-row:4;margin-top:clamp(20px,2.2vw,38px)!important}',
-    '  #top .oline.o5{grid-column:1/7;grid-row:5;margin-top:clamp(10px,1vw,16px)!important}',
-    '  #top .open-photo{grid-column:8/13;grid-row:1/6;align-self:end!important;justify-self:end!important;aspect-ratio:auto!important;width:100%!important;height:min(70svh,640px)!important;display:flex!important;align-items:flex-end!important;justify-content:flex-end!important;overflow:visible!important;margin:0!important}',
-    '  #top .open-photo img{width:auto!important;height:100%!important;max-width:100%!important;object-fit:contain!important;object-position:bottom right!important;opacity:1!important;mix-blend-mode:normal!important;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;border-radius:0!important}',
-    '  #top .open-lede{grid-column:1/9;grid-row:6;text-align:left!important;margin-top:clamp(26px,3vw,52px)!important;margin-left:0!important;margin-right:0!important}',
+    '  #top .oline.o2{grid-column:1/7;grid-row:3;margin-top:clamp(12px,1.1vw,18px)!important}',
+    '  #top .oline.o4{grid-column:1/7;grid-row:4;margin-top:clamp(18px,1.7vw,28px)!important}',
+    '  #top .oline.o5{grid-column:1/7;grid-row:5;margin-top:clamp(8px,.9vw,14px)!important}',
+    '  #top .open-photo{grid-column:8/13;grid-row:1/6;align-self:end!important;justify-self:end!important;aspect-ratio:auto!important;width:100%!important;height:min(66svh,600px)!important;display:flex!important;align-items:flex-end!important;justify-content:flex-end!important;overflow:visible!important;margin:0!important}',
+    '  #top .open-photo img{width:auto!important;height:100%!important;max-width:100%!important;object-fit:contain!important;object-position:bottom right!important;opacity:1!important;mix-blend-mode:normal!important;filter:none!important;border-radius:0!important;-webkit-mask-image:linear-gradient(to bottom,#000 76%,rgba(0,0,0,0) 99%)!important;mask-image:linear-gradient(to bottom,#000 76%,rgba(0,0,0,0) 99%)!important}',
+    '  #top .open-lede{grid-column:1/9;grid-row:6;text-align:left!important;justify-self:start!important;margin-top:clamp(20px,2vw,32px)!important;margin-left:0!important;margin-right:0!important}',
     /* ---- 3. the motion: a calm fade and rise, one beat per line ---- */
     '  #top .oline,#top .open-lede{opacity:0!important;transform:translate3d(0,20px,0)!important;clip-path:none!important;transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform 1.05s cubic-bezier(.22,.61,.36,1)!important;will-change:opacity,transform}',
     '  #top .oline.ab-on,#top .open-lede.ab-on{opacity:1!important;transform:none!important}',
