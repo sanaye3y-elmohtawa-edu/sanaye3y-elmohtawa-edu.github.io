@@ -331,7 +331,7 @@
   function measure() {
     hdrCss();
     mountBox();
-    var h1 = q('#rbIntro h1.rbi-word'), brand = q('.topbar .brand'), name = q('#rbIntro .rbi-stage');
+    var h1 = q('#rbIntro h1.rbi-word, #rbiLk h1.rbi-word'), brand = q('.topbar .brand'), name = q('#rbIntro .rbi-stage');
     if (!h1 || !brand || !name) return false;
     var vw = cw(), vh = window.innerHeight;
     if (S.ready && S.vw === vw && S.vh === vh && S.h1 === h1 && S.boxed) return true;
